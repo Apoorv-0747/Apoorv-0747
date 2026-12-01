@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1760" height="192" viewBox="0 0 880 96" role="img" aria-label="BharatInvest AI — Equity research with charts, AI explanations, and PDF reports.">
-<rect x=".5" y=".5" width="879" height="95" rx="12" fill="#07090c" stroke="#3b3d43"/>
-<path d="M14 1h90" stroke="#78b8f4" stroke-width="2"/>
-<text x="24" y="31" fill="#78b8f4" font-family="monospace" font-size="11" letter-spacing="1.3">01 / PROJECT</text>
+<rect x=".5" y=".5" width="879" height="95" rx="12" fill="#080a0e" stroke="#3b3d43"/>
+<path d="M14 1h90" stroke="#a78bfa" stroke-width="2"/>
+<text x="24" y="31" fill="#a78bfa" font-family="monospace" font-size="11" letter-spacing="1.3">01 / PROJECT</text>
 <text x="24" y="56" fill="#f5f2ef" font-family="Arial,sans-serif" font-size="19" font-weight="700">BharatInvest AI</text>
 <text x="24" y="76" fill="#b8b9be" font-family="Arial,sans-serif" font-size="12.5">Equity research with charts, AI explanations, and PDF reports.</text>
-<text x="854" y="29" text-anchor="end" fill="#a7c6e5" font-family="monospace" font-size="11">React / FastAPI / PostgreSQL</text>
-<path d="M828 58h24m-10-10 10 10-10 10" fill="none" stroke="#78b8f4" stroke-width="1.6"/>
+<text x="854" y="29" text-anchor="end" fill="#aeb7c9" font-family="monospace" font-size="11">React / FastAPI / PostgreSQL</text>
+<path d="M828 58h24m-10-10 10 10-10 10" fill="none" stroke="#a78bfa" stroke-width="1.6"/>
 </svg>

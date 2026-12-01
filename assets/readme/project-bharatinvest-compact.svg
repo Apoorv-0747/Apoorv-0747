@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="164" viewBox="0 0 440 82" role="img" aria-label="BharatInvest AI — Market research / AI insights / PDFs">
-<rect x=".5" y=".5" width="439" height="81" rx="10" fill="#07090c" stroke="#3b3d43"/>
-<path d="M12 1h66" stroke="#78b8f4" stroke-width="2"/>
-<text x="18" y="20" fill="#78b8f4" font-family="monospace" font-size="10">01 / PROJECT</text>
+<rect x=".5" y=".5" width="439" height="81" rx="10" fill="#080a0e" stroke="#3b3d43"/>
+<path d="M12 1h66" stroke="#a78bfa" stroke-width="2"/>
+<text x="18" y="20" fill="#a78bfa" font-family="monospace" font-size="10">01 / PROJECT</text>
 <text x="18" y="45" fill="#f5f2ef" font-family="Arial,sans-serif" font-size="19" font-weight="700">BharatInvest AI</text>
 <text x="18" y="66" fill="#b8b9be" font-family="Arial,sans-serif" font-size="12">Market research / AI insights / PDFs</text>
-<path d="M404 39h18m-8-8 8 8-8 8" fill="none" stroke="#78b8f4" stroke-width="1.6"/>
+<path d="M404 39h18m-8-8 8 8-8 8" fill="none" stroke="#a78bfa" stroke-width="1.6"/>
 </svg>

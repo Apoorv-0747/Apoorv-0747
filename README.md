@@ -9,7 +9,7 @@
 
 I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack applications and exploring applied AI. I enjoy connecting the interface, API, and data behind a useful product. I also practice data structures and algorithms in C++.
 
-<p align="center"><a href="https://github.com/Apoorv-0747"><img src="https://hits.sh/github.com/Apoorv-0747.svg?label=PROFILE%20VIEWS&amp;color=78b8f4&amp;labelColor=11151a" alt="Profile page loads since this counter was added; not unique visitors" /></a></p>
+<p align="center"><a href="https://github.com/Apoorv-0747"><img src="https://hits.sh/github.com/Apoorv-0747.svg?label=PROFILE%20VIEWS&amp;color=a78bfa&amp;labelColor=11151a" alt="Profile views" /></a></p>
 
 <p align="center">
   <img src="assets/readme/stack-cpp.svg" height="30" alt="C++" />
@@ -30,13 +30,13 @@ I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack appl
 ### GitHub analytics
 
 <p align="center"><a href="https://github.com/Apoorv-0747"><picture>
-  <source media="(max-width: 600px)" srcset="assets/readme/activity-compact-602fe804571e.svg" />
-  <img src="assets/readme/activity-1af5acd6d2e5.svg" width="880" alt="96 contributions and 28 active days in the past year. Monthly activity chart." />
+  <source media="(max-width: 600px)" srcset="assets/readme/activity-compact-d96e24d6ba01.svg" />
+  <img src="assets/readme/activity-240fed624ff2.svg" width="880" alt="Apoorv Verma: 96 contributions and 28 active days in the past year; monthly line chart." />
 </picture></a></p>
 
 <p align="center"><a href="https://github.com/Apoorv-0747?tab=repositories"><picture>
-  <source media="(max-width: 600px)" srcset="assets/readme/languages-compact-7b86fce209d9.svg" />
-  <img src="assets/readme/languages-4a51a201b11d.svg" width="880" alt="GitHub-reported language bytes: JavaScript 55.4%, Python 22.4%, HTML 12.3%, CSS 6.0%, C++ 3.7%, Other 0.2%" />
+  <source media="(max-width: 600px)" srcset="assets/readme/languages-compact-b98449b5ed05.svg" />
+  <img src="assets/readme/languages-122cd8343a54.svg" width="880" alt="GitHub-reported language bytes: JavaScript 55.4%, Python 22.4%, HTML 12.3%, CSS 6.0%, C++ 3.7%, Other 0.2%" />
 </picture></a></p>
 
 <!-- analytics:end -->
@@ -58,15 +58,10 @@ I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack appl
   </picture></a>
 </p>
 
-### Contribution trail
-
-<p align="center"><img src="assets/readme/snake-label.svg" width="880" alt="Contribution trail — Apoorv-0747" /></p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/output/github-snake-dark.svg?v=blue3" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/output/github-snake.svg?v=blue3" />
-  <img src="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/output/github-snake-dark.svg?v=blue3" width="100%" alt="Animated contribution trail generated from Apoorv Verma's GitHub calendar" />
-</picture>
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/trail-static.svg" />
+  <img src="assets/readme/trail.svg" width="880" alt="Animated build trail for Apoorv Verma" />
+</picture></p>
 
 ### Connect
 
