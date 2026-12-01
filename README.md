@@ -1,66 +1,73 @@
-<h1 align="center">Apoorv Verma</h1>
-<h3 align="center">B.Tech CSE Student · Full-Stack & AI Developer</h3>
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Apoorv-0747/Apoorv-0747/main/assets/typing.svg" alt="Building AI-powered full-stack products" width="80%" />
+  <a href="https://github.com/Apoorv-0747">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/header-static.svg" />
+      <img src="assets/readme/header@2x.gif" width="880" alt="Apoorv Verma — full-stack developer exploring applied AI. Terminal introduction types a sequence of short phrases." />
+    </picture>
+  </a>
 </p>
 
+I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack applications and exploring applied AI. I enjoy connecting the interface, API, and data behind a useful product. I also practice data structures and algorithms in C++.
+
+<p align="center"><a href="https://github.com/Apoorv-0747"><img src="https://hits.sh/github.com/Apoorv-0747.svg?label=PROFILE%20VIEWS&amp;color=ff906f&amp;labelColor=11151a" alt="Profile page loads since this counter was added; not unique visitors" /></a></p>
+
 <p align="center">
-  <a href="https://www.linkedin.com/in/apoorv-verma-8a1956362/"><img src="https://img.shields.io/badge/LinkedIn-0d1117?style=for-the-badge&logo=linkedin&logoColor=22d3ee" alt="LinkedIn" /></a>
-  <a href="mailto:imapoorv108@gmail.com"><img src="https://img.shields.io/badge/Email-0d1117?style=for-the-badge&logo=gmail&logoColor=22d3ee" alt="Email" /></a>
-  <a href="https://leetcode.com/u/Apoorv0747/"><img src="https://img.shields.io/badge/LeetCode-0d1117?style=for-the-badge&logo=leetcode&logoColor=22d3ee" alt="LeetCode" /></a>
-  <a href="https://www.codechef.com/users/Apoorv0747"><img src="https://img.shields.io/badge/CodeChef-0d1117?style=for-the-badge&logo=codechef&logoColor=22d3ee" alt="CodeChef" /></a>
+  <img src="assets/readme/stack-cpp.svg" height="30" alt="C++" />
+  <img src="assets/readme/stack-python.svg" height="30" alt="Python" />
+  <img src="assets/readme/stack-javascript.svg" height="30" alt="JavaScript" />
+  <img src="assets/readme/stack-react.svg" height="30" alt="React" />
+  <img src="assets/readme/stack-vite.svg" height="30" alt="Vite" />
+  <img src="assets/readme/stack-tailwind.svg" height="30" alt="Tailwind CSS" />
+  <img src="assets/readme/stack-node.svg" height="30" alt="Node.js" />
+  <img src="assets/readme/stack-express.svg" height="30" alt="Express" />
+  <img src="assets/readme/stack-fastapi.svg" height="30" alt="FastAPI" />
+  <img src="assets/readme/stack-postgresql.svg" height="30" alt="PostgreSQL" />
+  <img src="assets/readme/stack-tensorflow.svg" height="30" alt="TensorFlow.js" />
+  <img src="assets/readme/stack-scikit.svg" height="30" alt="Scikit-learn" />
 </p>
 
----
+### GitHub analytics
 
-### 👨‍💻 About
+<p align="center"><a href="https://github.com/Apoorv-0747"><picture>
+  <source media="(max-width: 600px)" srcset="/../analytics/readme/activity-compact.svg" />
+  <img src="/../analytics/readme/activity.svg" width="880" alt="Apoorv's contribution activity over the past year, with monthly chart and active days." />
+</picture></a></p>
 
-I build AI-powered, full-stack applications and enjoy turning real-world problems into working products, from data-driven web platforms to edge-AI systems. I also practice data structures and algorithms in C++.
+<p align="center"><a href="https://github.com/Apoorv-0747?tab=repositories"><picture>
+  <source media="(max-width: 600px)" srcset="/../analytics/readme/languages-compact.svg" />
+  <img src="/../analytics/readme/languages.svg" width="880" alt="Language distribution across Apoorv's public repositories." />
+</picture></a></p>
 
-- 🔭 Building AI and full-stack projects
-- 🌱 Learning DSA, advanced web development and machine learning
-- 🤝 Open to internships and collaboration
+### Selected work
 
-### 🛠️ Tech Stack
+<p>
+  <a href="https://github.com/Apoorv-0747/BharatInvestAI"><picture>
+    <source media="(max-width: 600px)" srcset="assets/readme/project-bharatinvest-compact.svg" />
+    <img src="assets/readme/project-bharatinvest.svg" width="880" alt="BharatInvest AI — equity research with charts, AI explanations, and PDF reports. View repository." />
+  </picture></a><br />
+  <a href="https://bharat-invest-ai-three.vercel.app/"><img src="assets/readme/link-live.svg" height="28" alt="Open the BharatInvest AI live app" /></a>
+</p>
 
-| | |
-|:--|:--|
-| **Languages** | <img src="https://skillicons.dev/icons?i=cpp,py,js" alt="Languages" /> |
-| **Frontend** | <img src="https://skillicons.dev/icons?i=react,vite,tailwind" alt="Frontend" /> |
-| **Backend & Database** | <img src="https://skillicons.dev/icons?i=nodejs,express,fastapi,postgres" alt="Backend" /> |
-| **AI / ML** | <img src="https://skillicons.dev/icons?i=tensorflow,sklearn" alt="AI/ML" /> |
+<p>
+  <a href="https://github.com/Apoorv-0747/Mesh-Rescue-Disaster"><picture>
+    <source media="(max-width: 600px)" srcset="assets/readme/project-meshrescue-compact.svg" />
+    <img src="assets/readme/project-meshrescue.svg" width="880" alt="MeshRescue — a disaster-response simulation for routing, messaging, and audio triage. View repository." />
+  </picture></a>
+</p>
 
-### 🚀 Featured Projects
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/trail-static.svg" />
+  <img src="assets/readme/trail.svg" width="880" alt="Animated path connecting idea, build, refine, and ship" />
+</picture></p>
 
-#### 📈 [BharatInvest AI](https://github.com/Apoorv-0747/BharatInvestAI)
-AI-powered investment analysis platform that combines real-time Indian stock market data, RAG, and machine learning to deliver actionable market insights.
+### Connect
 
-- Live market data pipeline with an LLM (Gemini 2.5 Flash) and RAG for market insights
-- Machine learning models (LightGBM, Scikit-learn) served through a FastAPI microservice
-- Secure JWT authentication, interactive charts and downloadable PDF reports
+<p align="center">
+  <a href="https://github.com/Apoorv-0747"><img src="assets/readme/link-github.svg" height="30" alt="GitHub — Apoorv-0747" /></a>
+  <a href="https://www.linkedin.com/in/apoorv-verma-8a1956362/"><img src="assets/readme/link-linkedin.svg" height="30" alt="LinkedIn — Apoorv Verma" /></a>
+  <a href="mailto:imapoorv108@gmail.com"><img src="assets/readme/link-email.svg" height="30" alt="Email — imapoorv108@gmail.com" /></a>
+  <a href="https://leetcode.com/u/Apoorv0747/"><img src="assets/readme/link-leetcode.svg" height="30" alt="LeetCode — Apoorv0747" /></a>
+  <a href="https://www.codechef.com/users/Apoorv0747"><img src="assets/readme/link-codechef.svg" height="30" alt="CodeChef — Apoorv0747" /></a>
+</p>
 
-`React` `Vite` `Tailwind CSS` `Node.js` `Express` `PostgreSQL` `FastAPI` `Gemini API` `LightGBM` `Scikit-learn`
-
-#### 🆘 [MeshRescue](https://github.com/Apoorv-0747/Mesh-Rescue-Disaster)
-Infrastructure-free, self-healing IoT mesh network with Edge AI that detects survivors, routes around hazards, and automates emergency triage when cellular networks fail.
-
-- On-device survivor detection with TensorFlow.js (YAMNet), no internet needed
-- Dynamic rescue routing around hazards using the A* pathfinding algorithm
-- Real-time mesh communication over WebSockets with a 60 FPS canvas map
-
-`React` `Vite` `TensorFlow.js` `Node.js` `Express` `WebSockets` `Leaflet` `Gemini API`
-
-### 📈 Contribution Activity
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Apoorv-0747/Apoorv-0747/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Apoorv-0747/Apoorv-0747/output/github-snake.svg" />
-  <img alt="Contribution snake" src="https://raw.githubusercontent.com/Apoorv-0747/Apoorv-0747/output/github-snake-dark.svg" width="100%" />
-</picture>
-
----
-
-<p align="center">📫 Let's connect: <a href="mailto:imapoorv108@gmail.com">imapoorv108@gmail.com</a></p>
-
-<img src="https://raw.githubusercontent.com/Apoorv-0747/Apoorv-0747/main/assets/footer.svg" alt="" width="100%" />
+<p align="center"><img src="assets/readme/footer.svg" width="880" alt="From idea to working system. Apoorv Verma." /></p>
