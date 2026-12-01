@@ -28,6 +28,17 @@ I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack appl
 
 <!-- analytics:start -->
 ### GitHub analytics
+
+<p align="center"><a href="https://github.com/Apoorv-0747"><picture>
+  <source media="(max-width: 600px)" srcset="assets/readme/activity-compact-3b9b6b763361.svg" />
+  <img src="assets/readme/activity-869e94a7a052.svg" width="880" alt="96 contributions and 28 active days in the past year. Monthly activity chart." />
+</picture></a></p>
+
+<p align="center"><a href="https://github.com/Apoorv-0747?tab=repositories"><picture>
+  <source media="(max-width: 600px)" srcset="assets/readme/languages-compact-c0fa869bd609.svg" />
+  <img src="assets/readme/languages-c41f17e187bf.svg" width="880" alt="GitHub-reported language bytes: JavaScript 55.4%, Python 22.4%, HTML 12.3%, CSS 6.0%, C++ 3.7%, PLpgSQL 0.2%, Other 0.0%" />
+</picture></a></p>
+
 <!-- analytics:end -->
 
 ### Selected work
