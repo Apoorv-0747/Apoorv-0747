@@ -22,39 +22,41 @@ def write(name, content):
 
 header = '''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="480" viewBox="0 0 880 240" role="img" aria-label="Apoorv Verma — full-stack and applied AI developer">
 <defs>
-  <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#080a0d"/><stop offset="1" stop-color="#050608"/></linearGradient>
-  <linearGradient id="trace"><stop stop-color="#ff906f" stop-opacity="0"/><stop offset=".5" stop-color="#ff906f"/><stop offset="1" stop-color="#ff906f" stop-opacity="0"/></linearGradient>
-  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#8d8e92" opacity=".16"/></pattern>
+  <linearGradient id="surface" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#101216"/><stop offset=".56" stop-color="#090b0e"/><stop offset="1" stop-color="#050608"/></linearGradient>
+  <radialGradient id="warm"><stop stop-color="#ff906f" stop-opacity=".11"/><stop offset="1" stop-color="#ff906f" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#7e858e" stroke-width=".55" opacity=".15"/></pattern>
+  <clipPath id="frame"><rect x="1" y="1" width="878" height="238" rx="18"/></clipPath>
 </defs>
 <style>
-  .signal{animation:move 5s linear infinite}.s2{animation-delay:-2.5s}.live{animation:glow 3s ease-in-out infinite}
-  @keyframes move{from{offset-distance:0%}to{offset-distance:100%}}
-  @keyframes glow{50%{opacity:.35}}
-  @media(prefers-reduced-motion:reduce){.signal,.live{animation:none}.signal{display:none}}
+  .cursor{animation:breathe 4s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.55}}
+  @media(prefers-reduced-motion:reduce){.cursor{animation:none}}
 </style>
-<rect x="1" y="1" width="878" height="238" rx="18" fill="url(#surface)" stroke="#393b42" stroke-width="1.5"/>
-<path d="M18 1h844M18 239h844" stroke="#ff906f" opacity=".4"/>
-<rect x="20" y="20" width="840" height="200" rx="10" fill="url(#dots)"/>
-<path d="M42 62h222" stroke="#5b5350"/><circle cx="42" cy="62" r="3" fill="#ff906f"/>
-<text x="42" y="49" fill="#ffac92" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">APOORV / 0747</text>
-<text x="40" y="116" fill="#f8f6f3" font-family="Arial,sans-serif" font-size="47" font-weight="750" letter-spacing="-1.8">Apoorv Verma</text>
-<text x="43" y="147" fill="#d4d3d2" font-family="Arial,sans-serif" font-size="17">Full-stack developer · Applied AI</text>
-<path d="M43 165h334" stroke="#505156"/>
-<text x="43" y="190" fill="#f0d8ce" font-family="Arial,sans-serif" font-size="15" font-weight="500">From idea to working system.</text>
-<text x="43" y="212" fill="#aeb0b4" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.3">OPEN TO INTERNSHIPS &amp; COLLABORATION</text>
-<g fill="none" stroke="#6b6260" stroke-width="1.3">
-  <path d="M548 118h46l42-43h64"/><path d="M548 118h104l42 42h51"/><path d="M594 118l49 0"/>
-  <path d="M700 75l45 0 29 30v42l-29 13"/><path d="M652 118l38 0"/>
+<g clip-path="url(#frame)">
+  <rect width="880" height="240" fill="url(#surface)"/>
+  <rect width="880" height="240" fill="url(#grid)"/>
+  <ellipse cx="755" cy="139" rx="220" ry="135" fill="url(#warm)"/>
+  <path d="M0 42h880" stroke="#34383e" stroke-width="1.2"/>
+  <path d="M38 71h804v143H38z" fill="#06080a" fill-opacity=".20" stroke="#3c4148" stroke-width="1.1"/>
+  <path d="M46 71h44M790 71h44M46 214h44M790 214h44" stroke="#777d84" stroke-opacity=".35"/>
+  <path d="M31 99h15m-15 29h15m-15 29h15m-15 29h15M834 99h15m-15 29h15m-15 29h15m-15 29h15" stroke="#646a71" stroke-width="1" opacity=".6"/>
+  <path d="M62 193h756" stroke="#43484e" stroke-width="1" opacity=".8"/>
 </g>
-<g fill="#080a0d" stroke="#c78570" stroke-width="1.4">
-  <circle cx="548" cy="118" r="10"/><circle cx="700" cy="75" r="8"/><circle cx="745" cy="160" r="8"/><circle cx="774" cy="105" r="6"/>
+<rect x="1" y="1" width="878" height="238" rx="18" fill="none" stroke="#474a51" stroke-width="1.5"/>
+<circle cx="24" cy="21" r="3.7" fill="#ff906f"/><circle cx="42" cy="21" r="3.7" fill="#dbad72"/><circle cx="60" cy="21" r="3.7" fill="#7eb39a"/>
+<text x="84" y="25" fill="#a9abb1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">apoorv@dev ~ / profile</text>
+<text x="850" y="25" text-anchor="end" fill="#a9abb1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10">BUILD / LEARN / SHIP</text>
+<text x="66" y="121" fill="#f7f5f3" font-family="Arial,sans-serif" font-size="43" font-weight="750" letter-spacing="-1.3">Apoorv Verma</text>
+<text x="67" y="151" fill="#c6c8cc" font-family="Arial,sans-serif" font-size="16">Full-Stack &amp; Applied AI Developer</text>
+<text x="67" y="179" fill="#ff906f" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">$</text>
+<text x="83" y="179" fill="#bfc1c5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5">building ideas into working products</text>
+<rect class="cursor" x="290" y="168" width="6" height="14" rx="1" fill="#ff906f"/>
+<g fill="none" stroke="#616b75" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".82">
+  <path d="M629 101v63M629 101h73l20 21h49"/>
+  <path d="M653 101v24h42l31 30h51"/>
+  <path d="M638 165h62l25-27h50"/>
 </g>
-<g fill="#ff906f"><circle cx="548" cy="118" r="3.5"/><circle cx="700" cy="75" r="2.8"/><circle cx="745" cy="160" r="2.8"/><circle cx="774" cy="105" r="2.5"/></g>
-<path id="route1" d="M548 118h46l42-43h64" fill="none"/>
-<path id="route2" d="M548 118h104l42 42h51" fill="none"/>
-<circle class="signal" r="3.5" fill="#ffd8be" style="offset-path:path('M548 118h46l42-43h64')"/>
-<circle class="signal s2" r="3.5" fill="#ffd8be" style="offset-path:path('M548 118h104l42 42h51')"/>
-<text x="815" y="205" text-anchor="end" fill="#8f939a" font-family="monospace" font-size="10">BUILD / LEARN / SHIP</text>
+<g fill="#ff906f"><circle cx="629" cy="101" r="2.7"/><circle cx="777" cy="155" r="2.8"/><circle cx="771" cy="122" r="2.3"/></g>
 </svg>'''
 write('header.svg', header)
 static_header = re.sub(r'<style>.*?</style>', '', header, flags=re.S)
