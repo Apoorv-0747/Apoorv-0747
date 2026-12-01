@@ -29,13 +29,13 @@ I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack appl
 ### GitHub analytics
 
 <p align="center"><a href="https://github.com/Apoorv-0747"><picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/analytics/readme/activity-compact.svg" />
-  <img src="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/analytics/readme/activity.svg" width="880" alt="Apoorv's contribution activity over the past year, with monthly chart and active days." />
+  <source media="(max-width: 600px)" srcset="/../analytics/readme/activity-compact.svg" />
+  <img src="/../analytics/readme/activity.svg" width="880" alt="Apoorv's contribution activity over the past year, with monthly chart and active days." />
 </picture></a></p>
 
 <p align="center"><a href="https://github.com/Apoorv-0747?tab=repositories"><picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/analytics/readme/languages-compact.svg" />
-  <img src="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/analytics/readme/languages.svg" width="880" alt="Language distribution across Apoorv's public repositories." />
+  <source media="(max-width: 600px)" srcset="/../analytics/readme/languages-compact.svg" />
+  <img src="/../analytics/readme/languages.svg" width="880" alt="Language distribution across Apoorv's public repositories." />
 </picture></a></p>
 
 ### Selected work
