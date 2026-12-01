@@ -9,7 +9,7 @@
 
 I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack applications and exploring applied AI. I enjoy connecting the interface, API, and data behind a useful product. I also practice data structures and algorithms in C++.
 
-<p align="center"><a href="https://github.com/Apoorv-0747"><img src="https://hits.sh/github.com/Apoorv-0747.svg?label=PROFILE%20VIEWS&amp;color=a78bfa&amp;labelColor=11151a" alt="Profile views" /></a></p>
+<p align="center"><a href="https://github.com/Apoorv-0747"><img src="https://hits.sh/github.com/Apoorv-0747.svg?label=PROFILE%20VIEWS&amp;color=3f3f46&amp;labelColor=18181b" alt="Profile views" /></a></p>
 
 <p align="center">
   <img src="assets/readme/stack-cpp.svg" height="30" alt="C++" />
@@ -27,16 +27,16 @@ I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack appl
 </p>
 
 <!-- analytics:start -->
-### GitHub analytics
+### GitHub Analytics
 
 <p align="center"><a href="https://github.com/Apoorv-0747"><picture>
-  <source media="(max-width: 600px)" srcset="assets/readme/activity-compact-a23690e56d46.svg" />
-  <img src="assets/readme/activity-416b6756a06d.svg" width="880" alt="Apoorv Verma: 96 contributions and 28 active days in the past year; monthly line chart." />
+  <source media="(max-width: 600px)" srcset="assets/readme/activity-compact-7b985d62e595.svg" />
+  <img src="assets/readme/activity-fa2e70716f6e.svg" width="880" alt="Apoorv Verma: 96 contributions and 28 active days in the past year; monthly line chart." />
 </picture></a></p>
 
 <p align="center"><a href="https://github.com/Apoorv-0747?tab=repositories"><picture>
-  <source media="(max-width: 600px)" srcset="assets/readme/languages-compact-0e1704e52029.svg" />
-  <img src="assets/readme/languages-4d1c3164c0a4.svg" width="880" alt="GitHub-reported language bytes: JavaScript 55.4%, Python 22.4%, HTML 12.3%, CSS 6.0%, C++ 3.7%, Other 0.2%" />
+  <source media="(max-width: 600px)" srcset="assets/readme/languages-compact-2705e866095d.svg" />
+  <img src="assets/readme/languages-29701fd2e754.svg" width="880" alt="GitHub-reported language bytes: JavaScript 55.4%, Python 22.4%, HTML 12.3%, CSS 6.0%, C++ 3.7%, Other 0.2%" />
 </picture></a></p>
 
 <!-- analytics:end -->

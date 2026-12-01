@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets/readme'
 START, END = '<!-- analytics:start -->', '<!-- analytics:end -->'
 USER = 'Apoorv-0747'
-VIOLET = '#a78bfa'
-MINT = '#66cdb8'
+WHITE = '#f4f4f5'
+GREEN = '#49d68a'
 
 
 def api(path, token, payload=None):
@@ -69,7 +69,7 @@ def wrap(width, height, content, title):
 
 
 def activity(data, days, compact):
-    width, height = (440, 262) if compact else (880, 250)
+    width, height = (440, 236) if compact else (880, 224)
     total = data['totalContributions']
     active = sum(day['contributionCount'] > 0 for day in days)
     monthly = {}
@@ -78,34 +78,29 @@ def activity(data, days, compact):
         monthly[month] = monthly.get(month, 0) + day['contributionCount']
     months = list(monthly.items())[-12:]
     chart_left, chart_right = (26, 414) if compact else (324, 850)
-    chart_top, chart_bottom = (153, 224) if compact else (66, 210)
+    chart_top, chart_bottom = (133, 198) if compact else (50, 187)
     high = max((value for _, value in months), default=1) or 1
     points = [(chart_left + i * (chart_right-chart_left)/max(1, len(months)-1),
                chart_bottom - value/high*(chart_bottom-chart_top-10))
               for i, (_, value) in enumerate(months)]
     peak = max(range(len(months)), key=lambda i: months[i][1]) if months else 0
     content = (f'<defs><linearGradient id="activity-fill" x1="0" y1="0" x2="0" y2="1">'
-               f'<stop stop-color="{MINT}" stop-opacity=".28"/>'
-               f'<stop offset="1" stop-color="{MINT}" stop-opacity="0"/></linearGradient></defs>')
+               f'<stop stop-color="{GREEN}" stop-opacity=".25"/>'
+               f'<stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></linearGradient></defs>')
     if compact:
-        content += (f'<text x="26" y="35" fill="{VIOLET}" font-family="Arial,sans-serif" font-size="10" '
-                    f'font-weight="700" letter-spacing="1.4">APOORV / ACTIVITY</text>'
-                    '<text x="26" y="63" fill="#f5f4f7" font-family="Arial,sans-serif" font-size="22" font-weight="700">Apoorv Verma</text>'
-                    '<text x="26" y="81" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="11">@Apoorv-0747 · past year</text>')
-        for x, number, label, tint in [(26, total, 'Contributions', VIOLET), (219, active, 'Active days', MINT)]:
-            content += (f'<text x="{x}" y="121" fill="{tint}" font-family="Arial,sans-serif" font-size="28" font-weight="700">{number:,}</text>'
-                        f'<text x="{x}" y="137" fill="#b7b9c1" font-family="Arial,sans-serif" font-size="10">{label}</text>')
+        content += (f'<text x="26" y="37" fill="{WHITE}" font-family="Arial,sans-serif" font-size="19" font-weight="700">Contribution activity</text>'
+                    '<text x="414" y="37" text-anchor="end" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="11">Past year</text>')
+        for x, number, label, tint in [(26, total, 'Contributions', WHITE), (219, active, 'Active days', WHITE)]:
+            content += (f'<text x="{x}" y="91" fill="{tint}" font-family="Arial,sans-serif" font-size="28" font-weight="700">{number:,}</text>'
+                        f'<text x="{x}" y="108" fill="#b7b9c1" font-family="Arial,sans-serif" font-size="11">{label}</text>')
     else:
-        content += (f'<text x="28" y="35" fill="{VIOLET}" font-family="Arial,sans-serif" font-size="10" '
-                    f'font-weight="700" letter-spacing="1.6">APOORV / ACTIVITY</text>'
-                    '<text x="28" y="72" fill="#f5f4f7" font-family="Arial,sans-serif" font-size="27" font-weight="700">Apoorv Verma</text>'
-                    '<text x="28" y="93" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="12">@Apoorv-0747 · past year</text>'
-                    f'<text x="28" y="151" fill="{VIOLET}" font-family="Arial,sans-serif" font-size="38" font-weight="700">{total:,}</text>'
-                    '<text x="28" y="169" fill="#b7b9c1" font-family="Arial,sans-serif" font-size="11">Contributions</text>'
-                    f'<text x="169" y="151" fill="{MINT}" font-family="Arial,sans-serif" font-size="38" font-weight="700">{active}</text>'
-                    '<text x="169" y="169" fill="#b7b9c1" font-family="Arial,sans-serif" font-size="11">Active days</text>'
-                    '<path d="M298 28v194" stroke="#30343d" stroke-width="1"/>'
-                    '<text x="324" y="39" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="11">MONTHLY CONTRIBUTIONS</text>')
+        content += (f'<text x="28" y="43" fill="{WHITE}" font-family="Arial,sans-serif" font-size="22" font-weight="700">Contribution activity</text>'
+                    '<text x="28" y="65" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="12">Past year</text>'
+                    f'<text x="28" y="126" fill="{WHITE}" font-family="Arial,sans-serif" font-size="38" font-weight="700">{total:,}</text>'
+                    '<text x="28" y="145" fill="#b7b9c1" font-family="Arial,sans-serif" font-size="11">Contributions</text>'
+                    f'<text x="169" y="126" fill="{WHITE}" font-family="Arial,sans-serif" font-size="38" font-weight="700">{active}</text>'
+                    '<text x="169" y="145" fill="#b7b9c1" font-family="Arial,sans-serif" font-size="11">Active days</text>'
+                    '<path d="M298 25v172" stroke="#30343d" stroke-width="1"/>')
     for fraction in (0, .5, 1):
         y = chart_top + fraction * (chart_bottom-chart_top)
         content += f'<path d="M{chart_left} {y:.1f}H{chart_right}" stroke="#333843" stroke-dasharray="3 6" opacity=".7"/>'
@@ -113,11 +108,11 @@ def activity(data, days, compact):
         path = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in points)
         area = path + f' L{chart_right},{chart_bottom} L{chart_left},{chart_bottom} Z'
         content += (f'<path d="{area}" fill="url(#activity-fill)"/>'
-                    f'<path d="{path}" fill="none" stroke="{MINT}" stroke-width="3" '
+                    f'<path d="{path}" fill="none" stroke="{GREEN}" stroke-width="3" '
                     'stroke-linecap="round" stroke-linejoin="round"/>')
         for i, (x,y) in enumerate(points):
             if not compact or i in (0, peak, len(points)-1):
-                color = VIOLET if i == peak else MINT
+                color = GREEN
                 content += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{4 if i == peak else 2.6}" fill="{color}"/>'
         for i in (0, len(months)//2, len(months)-1):
             x = points[i][0]
@@ -131,8 +126,8 @@ def activity(data, days, compact):
 def language_card(languages, compact):
     width, height = (440, 184) if compact else (880, 156)
     total = sum(languages.values())
-    content = (f'<text x="26" y="37" fill="#f5f4f7" font-family="Arial,sans-serif" font-size="17" font-weight="700">Public code</text>'
-               f'<text x="{width-26}" y="37" text-anchor="end" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="11">Languages</text>')
+    content = (f'<text x="26" y="37" fill="#f5f4f7" font-family="Arial,sans-serif" font-size="17" font-weight="700">Repository languages</text>'
+               f'<text x="{width-26}" y="37" text-anchor="end" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="11">Public code</text>')
     if not total:
         content += '<text x="28" y="105" fill="#b6b8bd" font-family="Arial,sans-serif">No language data available.</text>'
         alt = 'No language data in owned public repositories.'
@@ -142,7 +137,7 @@ def language_card(languages, compact):
         remainder = sum(size for _, size in ranked[len(shown):])
         if remainder:
             shown.append(('Other', remainder))
-        colors = [VIOLET, MINT, '#9cb7df', '#c5a9d9', '#93a4b9', '#c5ba9e']
+        colors = ['#f4f4f5', '#c9c9d1', '#aaaab4', '#888892', '#6c6c77', '#50505a']
         pos = 26.0
         columns = 2 if compact else 3
         for i, (name, size) in enumerate(shown):
@@ -177,7 +172,7 @@ def main():
         cards[name] = (f'{name}-{digest}.svg', content, alt)
     a, ac, l, lc = (cards[name] for name in ('activity', 'activity-compact', 'languages', 'languages-compact'))
     body = f'''{START}
-### GitHub analytics
+### GitHub Analytics
 
 <p align="center"><a href="https://github.com/{USER}"><picture>
   <source media="(max-width: 600px)" srcset="assets/readme/{ac[0]}" />
