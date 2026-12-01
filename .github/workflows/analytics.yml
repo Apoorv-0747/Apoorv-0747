@@ -2,6 +2,12 @@ name: Refresh profile analytics
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/analytics.yml
+      - scripts/render_analytics.py
   schedule:
     - cron: '17 3 * * *'
 

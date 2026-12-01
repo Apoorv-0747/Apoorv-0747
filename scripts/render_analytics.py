@@ -20,7 +20,7 @@ START, END = '<!-- analytics:start -->', '<!-- analytics:end -->'
 USER = 'Apoorv-0747'
 
 
-def api(path, token, payload=None):
+def api(path, token, payload=None, with_headers=False):
     request = urllib.request.Request('https://api.github.com' + path,
         data=json.dumps(payload).encode() if payload else None,
         headers={'Authorization': 'Bearer ' + token,
@@ -29,9 +29,10 @@ def api(path, token, payload=None):
                  'User-Agent': 'apoorv-profile-analytics'})
     with urllib.request.urlopen(request, timeout=30) as response:
         result = json.load(response)
+        headers = response.headers
     if isinstance(result, dict) and result.get('errors'):
         raise RuntimeError(str(result['errors']))
-    return result
+    return (result, headers) if with_headers else result
 
 
 def collect(token):
@@ -44,6 +45,7 @@ def collect(token):
     if not days:
         raise RuntimeError('Empty contribution calendar')
     languages = {}
+    authored_commits = 0
     page = 1
     while True:
         repos = api(f'/users/{USER}/repos?type=owner&per_page=100&page={page}', token)
@@ -55,12 +57,25 @@ def collect(token):
             counts = api(f"/repos/{USER}/{repo['name']}/languages", token)
             for name, size in counts.items():
                 languages[name] = languages.get(name, 0) + size
+            if repo.get('default_branch'):
+                try:
+                    commits, headers = api(
+                        f"/repos/{USER}/{repo['name']}/commits?author={USER}&per_page=1",
+                        token, with_headers=True)
+                except urllib.error.HTTPError as error:
+                    if error.code != 409:  # GitHub returns 409 for empty repositories.
+                        raise
+                    commits, headers = [], {}
+                if not isinstance(commits, list):
+                    raise RuntimeError('Unexpected commit response')
+                last = re.search(r'<[^>]*[?&]page=(\d+)[^>]*>;\s*rel="last"', headers.get('Link', ''))
+                authored_commits += int(last.group(1)) if last else len(commits)
         if len(repos) < 100:
             break
         page += 1
         if page > 50:
             raise RuntimeError('Repository pagination limit exceeded')
-    return data, days, languages
+    return data, days, languages, authored_commits
 
 
 def wrap(width, height, content, title):
@@ -78,7 +93,7 @@ def heading(width, name, period):
             f'font-family="Arial,sans-serif" font-size="12">{period}</text>')
 
 
-def activity(data, days, compact):
+def activity(data, days, commits, compact):
     width, height = (440, 224) if compact else (880, 270)
     total = data['totalContributions']
     active = sum(day['contributionCount'] > 0 for day in days)
@@ -88,10 +103,13 @@ def activity(data, days, compact):
         monthly[month] = monthly.get(month, 0) + day['contributionCount']
     months = list(monthly.items())[-12:]
     content = heading(width, 'Contribution activity', 'Past year' if compact else f"{days[0]['date']} to {days[-1]['date']}")
-    for x, number, label, color in ((28, total, 'profile contributions', '#fb8065'),
-                                    (width // 2, active, 'active days', '#faf7f4')):
+    positions = (28, 176, 315) if compact else (28, 320, 610)
+    labels = ('contributions', 'active days', 'branch commits') if compact else (
+        'profile contributions', 'active days', 'authored default-branch commits')
+    for x, number, label, color in zip(positions, (total, active, commits), labels,
+                                        ('#ff906f', '#faf7f4', '#faf7f4')):
         content += (f'<text x="{x}" y="91" fill="{color}" font-family="Arial,sans-serif" '
-                    f'font-size="38" font-weight="700">{number:,}</text>'
+                    f'font-size="{28 if compact else 38}" font-weight="700">{number:,}</text>'
                     f'<text x="{x}" y="115" fill="#b6b8bd" font-family="Arial,sans-serif" '
                     f'font-size="12">{label}</text>')
     chart_width, chart_height = width - 56, 70 if compact else 94
@@ -102,14 +120,15 @@ def activity(data, days, compact):
         x = 28 + i * (bar_width + gap)
         bar_height = max(2, value / high * chart_height)
         content += (f'<rect x="{x:.1f}" y="{141+chart_height-bar_height:.1f}" '
-                    f'width="{bar_width:.1f}" height="{bar_height:.1f}" rx="3" fill="#fb8065" '
+                    f'width="{bar_width:.1f}" height="{bar_height:.1f}" rx="3" fill="#ff906f" '
                     f'opacity="{.5+.5*value/high:.2f}"/>')
         if not compact or i % 2 == 0:
             label = calendar.month_abbr[int(month[5:7])]
             content += (f'<text x="{x+bar_width/2:.1f}" y="{157+chart_height}" '
                         f'text-anchor="middle" fill="#aeb0b5" font-family="Arial,sans-serif" '
                         f'font-size="10">{label}</text>')
-    alt = f'{total:,} profile contributions and {active} active days in the past year. Monthly activity chart.'
+    alt = (f'{total:,} profile contributions and {active} active days in the past year; '
+           f'{commits:,} authored default-branch commits in owned public repositories. Monthly activity chart.')
     return wrap(width, height, content, alt), alt
 
 
@@ -126,7 +145,7 @@ def language_card(languages, compact):
         remainder = sum(size for _, size in ranked[len(shown):])
         if remainder:
             shown.append(('Other', remainder))
-        colors = ['#fb8065', '#e5ad78', '#a8a4b8', '#84aaa7', '#b98283', '#d1c4ae', '#777a84']
+        colors = ['#ff906f', '#e5ad78', '#a8a4b8', '#84aaa7', '#b98283', '#d1c4ae', '#777a84']
         pos = 28.0
         columns = 2 if compact else 3
         for i, (name, size) in enumerate(shown):
@@ -148,13 +167,13 @@ def main():
     token = os.environ.get('GITHUB_TOKEN')
     if not token:
         raise RuntimeError('GITHUB_TOKEN required; published cards unchanged')
-    data, days, languages = collect(token)  # No writes before every API call succeeds.
+    data, days, languages, commits = collect(token)  # No writes before every API call succeeds.
     source = (ROOT / 'README.md').read_text()
     if source.count(START) != 1 or source.count(END) != 1:
         raise RuntimeError('README analytics markers missing or duplicated')
     cards = {}
-    for name, result in (('activity', activity(data, days, False)),
-                         ('activity-compact', activity(data, days, True)),
+    for name, result in (('activity', activity(data, days, commits, False)),
+                         ('activity-compact', activity(data, days, commits, True)),
                          ('languages', language_card(languages, False)),
                          ('languages-compact', language_card(languages, True))):
         content, alt = result
@@ -174,7 +193,7 @@ def main():
   <img src="assets/readme/{l[0]}" width="880" alt="{html.escape(l[2], quote=True)}" />
 </picture></a></p>
 
-<p align="center"><sub>Contributions are GitHub profile events in the past year. Language percentages use GitHub-reported bytes in owned, non-fork public repositories; they do not measure proficiency.</sub></p>
+<p align="center"><sub>Contributions cover the past year. Commit count includes authored commits on default branches of owned, non-fork public repositories. Language percentages use GitHub-reported bytes; they do not measure proficiency.</sub></p>
 {END}'''
     updated = re.sub(re.escape(START) + r'.*?' + re.escape(END), lambda _: body, source, flags=re.S)
     ASSETS.mkdir(exist_ok=True, parents=True)

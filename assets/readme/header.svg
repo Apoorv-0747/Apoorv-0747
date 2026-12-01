@@ -1,5 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="244" viewBox="0 0 880 244" role="img" aria-label="Apoorv Verma. Full-stack and applied AI developer. Animated terminal banner.">
-<defs><linearGradient id="surface" x2="0" y2="1"><stop stop-color="#151619"/><stop offset="1" stop-color="#090a0c"/></linearGradient><linearGradient id="glow" x2="1" y2="0"><stop stop-color="#fb8065"/><stop offset="1" stop-color="#d8a28f"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern><clipPath id="clip"><rect x="1" y="1" width="878" height="242" rx="17"/></clipPath></defs>
-<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace}.name{animation:enter .9s both}.sub{animation:enter .9s .15s both}.line{animation:enter .9s .3s both}.phrase{opacity:0;animation:show 12s infinite}.p2{animation-delay:4s}.p3{animation-delay:8s}.cursor{animation:blink 1s steps(1,end) infinite}.node{animation:pulse 3s ease-in-out infinite}.n2{animation-delay:1s}.n3{animation-delay:2s}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes show{0%,3%{opacity:0}7%,29%{opacity:1}33%,100%{opacity:0}}@keyframes blink{50%{opacity:0}}@keyframes pulse{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.name,.sub,.line,.cursor,.node{animation:none}.phrase{animation:none;opacity:0}.p1{opacity:1}}</style>
-<g clip-path="url(#clip)"><rect width="880" height="244" fill="url(#surface)"/><rect width="880" height="244" fill="url(#grid)"/><path d="M0 42H880" stroke="#34363b"/><circle cx="25" cy="21" r="4" fill="#fb8065"/><circle cx="42" cy="21" r="4" fill="#d7ad6d"/><circle cx="59" cy="21" r="4" fill="#70ac8a"/><text class="mono" x="84" y="26" fill="#85858c" font-size="11">apoorv@dev ~ / profile</text><text class="mono" x="853" y="26" text-anchor="end" fill="#76777d" font-size="10">BUILD  /  LEARN  /  SHIP</text><path d="M36 68V218M36 68H852M36 218H852M852 68V218" fill="none" stroke="#3b3d42" stroke-width="1"/><path d="M28 97H44M28 128H44M28 159H44M28 190H44M844 97H860M844 128H860M844 159H860M844 190H860" stroke="#414349"/><path d="M61 195H819" stroke="#292b30"/><path d="M61 195H333" stroke="url(#glow)" stroke-width="2"/><g fill="none" stroke="#465058" stroke-width="1.2" opacity=".8"><path d="M645 99h78l22 22h49"/><path d="M673 130h42l33 32h57"/><path d="M653 163h60l18-18h64"/><path d="M645 99v64M673 130v-31"/></g><g fill="#fb8065"><circle class="node" cx="645" cy="99" r="3"/><circle class="node n2" cx="794" cy="121" r="3"/><circle class="node n3" cx="805" cy="162" r="3"/></g><text class="name" x="65" y="119" fill="#f4f4f5" font-size="43" font-weight="750" letter-spacing="-.8">Apoorv Verma</text><text class="sub" x="67" y="151" fill="#b4b4ba" font-size="16">Full-Stack &amp; Applied AI Developer</text><g class="line mono" font-size="12.5"><text x="67" y="181" fill="#fb8065">$</text><text class="phrase p1" x="86" y="181" fill="#aeb1b6">building ideas into working products</text><text class="phrase p2" x="86" y="181" fill="#aeb1b6">React / APIs / machine learning</text><text class="phrase p3" x="86" y="181" fill="#aeb1b6">curious about the whole stack</text><rect class="cursor" x="367" y="170" width="7" height="13" fill="#fb8065"/></g></g><rect x=".5" y=".5" width="879" height="243" rx="17" fill="none" stroke="#414147"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="480" viewBox="0 0 880 240" role="img" aria-label="Apoorv Verma — full-stack and applied AI developer">
+<defs>
+  <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#171b20"/><stop offset="1" stop-color="#101317"/></linearGradient>
+  <linearGradient id="trace"><stop stop-color="#ff906f" stop-opacity="0"/><stop offset=".5" stop-color="#ff906f"/><stop offset="1" stop-color="#ff906f" stop-opacity="0"/></linearGradient>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#8d8e92" opacity=".16"/></pattern>
+</defs>
+<style>
+  .signal{animation:move 5s linear infinite}.s2{animation-delay:-2.5s}.live{animation:glow 3s ease-in-out infinite}
+  @keyframes move{from{offset-distance:0%}to{offset-distance:100%}}
+  @keyframes glow{50%{opacity:.35}}
+  @media(prefers-reduced-motion:reduce){.signal,.live{animation:none}.signal{display:none}}
+</style>
+<rect x="1" y="1" width="878" height="238" rx="18" fill="url(#surface)" stroke="#535457" stroke-width="1.5"/>
+<path d="M18 1h844M18 239h844" stroke="#ff906f" opacity=".4"/>
+<rect x="20" y="20" width="840" height="200" rx="10" fill="url(#dots)"/>
+<path d="M42 62h222" stroke="#5b5350"/><circle cx="42" cy="62" r="3" fill="#ff906f"/>
+<text x="42" y="49" fill="#ffac92" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">APOORV / 0747</text>
+<text x="40" y="116" fill="#f8f6f3" font-family="Arial,sans-serif" font-size="47" font-weight="750" letter-spacing="-1.8">Apoorv Verma</text>
+<text x="43" y="147" fill="#d4d3d2" font-family="Arial,sans-serif" font-size="17">Full-stack developer · Applied AI</text>
+<path d="M43 165h334" stroke="#505156"/>
+<text x="43" y="190" fill="#f0d8ce" font-family="Arial,sans-serif" font-size="15" font-weight="500">From idea to working system.</text>
+<text x="43" y="212" fill="#aeb0b4" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.3">OPEN TO INTERNSHIPS &amp; COLLABORATION</text>
+<g fill="none" stroke="#6b6260" stroke-width="1.3">
+  <path d="M548 118h46l42-43h64"/><path d="M548 118h104l42 42h51"/><path d="M594 118l49 0"/>
+  <path d="M700 75l45 0 29 30v42l-29 13"/><path d="M652 118l38 0"/>
+</g>
+<g fill="#171b20" stroke="#c78570" stroke-width="1.4">
+  <circle cx="548" cy="118" r="10"/><circle cx="700" cy="75" r="8"/><circle cx="745" cy="160" r="8"/><circle cx="774" cy="105" r="6"/>
+</g>
+<g fill="#ff906f"><circle cx="548" cy="118" r="3.5"/><circle cx="700" cy="75" r="2.8"/><circle cx="745" cy="160" r="2.8"/><circle cx="774" cy="105" r="2.5"/></g>
+<path id="route1" d="M548 118h46l42-43h64" fill="none"/>
+<path id="route2" d="M548 118h104l42 42h51" fill="none"/>
+<circle class="signal" r="3.5" fill="#ffd8be" style="offset-path:path('M548 118h46l42-43h64')"/>
+<circle class="signal s2" r="3.5" fill="#ffd8be" style="offset-path:path('M548 118h104l42 42h51')"/>
+<text x="815" y="205" text-anchor="end" fill="#8f939a" font-family="monospace" font-size="10">BUILD / LEARN / SHIP</text>
 </svg>
