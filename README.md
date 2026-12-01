@@ -60,7 +60,17 @@ A disaster-response **simulation** of resilient messaging, hazard-aware routing,
 <!-- analytics:start -->
 ### GitHub analytics
 
-The contribution and language charts are generated from Apoorv's public GitHub data when the analytics workflow runs.
+<p align="center"><a href="https://github.com/Apoorv-0747"><picture>
+  <source media="(max-width: 600px)" srcset="assets/readme/activity-compact-8ef9ac0f95d6.svg" />
+  <img src="assets/readme/activity-d0ed5d87ff7f.svg" width="880" alt="96 profile contributions and 28 active days in the past year; 94 authored default-branch commits in owned public repositories. Monthly activity chart." />
+</picture></a></p>
+
+<p align="center"><a href="https://github.com/Apoorv-0747?tab=repositories"><picture>
+  <source media="(max-width: 600px)" srcset="assets/readme/languages-compact-41520ca7cf37.svg" />
+  <img src="assets/readme/languages-2b9d62e31ed2.svg" width="880" alt="GitHub-reported language bytes: JavaScript 55.4%, Python 22.4%, HTML 12.3%, CSS 6.0%, C++ 3.7%, PLpgSQL 0.2%, Other 0.0%" />
+</picture></a></p>
+
+<p align="center"><sub>Contributions cover the past year. Commit count includes authored commits on default branches of owned, non-fork public repositories. Language percentages use GitHub-reported bytes; they do not measure proficiency.</sub></p>
 <!-- analytics:end -->
 
 ### Contribution trail
