@@ -1,18 +1,15 @@
-"""Generate compact contribution and language cards for Apoorv's profile."""
+"""Render four stable analytics SVGs for the dedicated analytics branch."""
 import calendar
 import datetime as dt
-import hashlib
 import html
 import json
 import os
 from pathlib import Path
-import re
 import sys
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / 'assets/readme'
-START, END = '<!-- analytics:start -->', '<!-- analytics:end -->'
+OUTPUT = ROOT / 'dist/readme'
 USER = 'Apoorv-0747'
 
 
@@ -145,43 +142,15 @@ def main():
     if not token:
         raise RuntimeError('GITHUB_TOKEN required; published cards unchanged')
     data, days, languages = collect(token)  # No writes before every API call succeeds.
-    source = (ROOT / 'README.md').read_text()
-    if source.count(START) != 1 or source.count(END) != 1:
-        raise RuntimeError('README analytics markers missing or duplicated')
-    cards = {}
-    for name, result in (('activity', activity(data, days, False)),
-                         ('activity-compact', activity(data, days, True)),
-                         ('languages', language_card(languages, False)),
-                         ('languages-compact', language_card(languages, True))):
-        content, alt = result
-        digest = hashlib.sha256(content.encode()).hexdigest()[:12]
-        cards[name] = (f'{name}-{digest}.svg', content, alt)
-    a, ac, l, lc = (cards[name] for name in ('activity', 'activity-compact', 'languages', 'languages-compact'))
-    body = f'''{START}
-### GitHub analytics
-
-<p align="center"><a href="https://github.com/{USER}"><picture>
-  <source media="(max-width: 600px)" srcset="assets/readme/{ac[0]}" />
-  <img src="assets/readme/{a[0]}" width="880" alt="{html.escape(a[2], quote=True)}" />
-</picture></a></p>
-
-<p align="center"><a href="https://github.com/{USER}?tab=repositories"><picture>
-  <source media="(max-width: 600px)" srcset="assets/readme/{lc[0]}" />
-  <img src="assets/readme/{l[0]}" width="880" alt="{html.escape(l[2], quote=True)}" />
-</picture></a></p>
-
-{END}'''
-    updated = re.sub(re.escape(START) + r'.*?' + re.escape(END), lambda _: body, source, flags=re.S)
-    ASSETS.mkdir(exist_ok=True, parents=True)
-    for filename, content, _ in cards.values():
-        (ASSETS / filename).write_text(content)
-    if updated != source:
-        (ROOT / 'README.md').write_text(updated)
-    new_names = {item[0] for item in cards.values()}
-    for prefix in ('activity-', 'languages-'):
-        for old in ASSETS.glob(prefix + '*.svg'):
-            if old.name not in new_names:
-                old.unlink()
+    cards = {
+        'activity.svg': activity(data, days, False)[0],
+        'activity-compact.svg': activity(data, days, True)[0],
+        'languages.svg': language_card(languages, False)[0],
+        'languages-compact.svg': language_card(languages, True)[0],
+    }
+    OUTPUT.mkdir(exist_ok=True, parents=True)
+    for filename, content in cards.items():
+        (OUTPUT / filename).write_text(content, encoding='utf-8')
 
 
 if __name__ == '__main__':

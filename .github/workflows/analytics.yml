@@ -14,6 +14,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: publish-analytics
+  cancel-in-progress: false
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -26,12 +30,26 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/render_analytics.py
-      - name: Commit changed cards
+      - name: Publish cards to analytics branch
         run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/analytics-cards"
+          cp dist/readme/{activity,activity-compact,languages,languages-compact}.svg "$RUNNER_TEMP/analytics-cards/"
+
+          if git ls-remote --exit-code --heads origin analytics > /dev/null; then
+            git fetch origin analytics
+            git switch -C analytics FETCH_HEAD
+          else
+            git switch --orphan analytics
+            git rm -rf --ignore-unmatch .
+          fi
+
+          mkdir -p readme
+          cp "$RUNNER_TEMP/analytics-cards/"*.svg readme/
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A README.md assets/readme
+          git add readme/activity.svg readme/activity-compact.svg readme/languages.svg readme/languages-compact.svg
           if ! git diff --cached --quiet; then
-            git commit -m 'Refresh public GitHub analytics'
-            git push
+            git commit -m 'Refresh public GitHub analytics assets'
+            git push origin HEAD:analytics
           fi
