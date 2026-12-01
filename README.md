@@ -26,13 +26,13 @@ I'm **Apoorv Verma**, a computer science student building **full-stack products 
 ### GitHub Analytics
 
 <p align="center"><a href="https://github.com/Apoorv-0747"><picture>
-  <source media="(max-width: 600px)" srcset="assets/readme/activity-compact-b83c3e78a9f7.svg" />
-  <img src="assets/readme/activity-91aa8d16c605.svg" width="880" alt="Apoorv Verma: 96 contributions and 28 active days in the past year; monthly line chart." />
+  <source media="(max-width: 600px)" srcset="assets/readme/activity-compact-62eae949129b.svg" />
+  <img src="assets/readme/activity-4d5b43eb50bd.svg" width="880" alt="Apoorv Verma: 96 contributions and 28 active days in the past year; monthly line chart." />
 </picture></a></p>
 
 <p align="center"><a href="https://github.com/Apoorv-0747?tab=repositories"><picture>
-  <source media="(max-width: 600px)" srcset="assets/readme/languages-compact-f263542620c2.svg" />
-  <img src="assets/readme/languages-552f49aa4931.svg" width="880" alt="GitHub-reported language bytes: JavaScript 55.4%, Python 22.4%, HTML 12.3%, CSS 6.0%, C++ 3.7%, Other 0.2%" />
+  <source media="(max-width: 600px)" srcset="assets/readme/languages-compact-897496d47b6d.svg" />
+  <img src="assets/readme/languages-f9d77ae5c590.svg" width="880" alt="GitHub-reported language bytes: JavaScript 55.4%, Python 22.4%, HTML 12.3%, CSS 6.0%, C++ 3.7%, Other 0.2%" />
 </picture></a></p>
 
 <!-- analytics:end -->
