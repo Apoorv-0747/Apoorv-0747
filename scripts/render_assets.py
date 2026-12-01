@@ -1,21 +1,16 @@
-"""Create the vector artwork used by Apoorv's GitHub profile README.
-
-All images are self-contained SVGs. The banner is drawn at 2x its display size;
-text remains visible throughout animation and has a static reduced-motion copy.
-"""
+"""Create the vector artwork and base layer for Apoorv's profile README."""
 from html import escape
 from pathlib import Path
-import re
 import xml.etree.ElementTree as ET
 
 OUT = Path(__file__).resolve().parents[1] / 'assets/readme'
 OUT.mkdir(parents=True, exist_ok=True)
-INK = '#080a0e'
-PAPER = '#f5f2ef'
+INK = '#090d11'
+PAPER = '#f5f8f7'
 MUTED = '#b8b9be'
-ACCENT = '#e7e7eb'
-SECONDARY = '#b6b7c0'
-GREEN = '#49d68a'
+ACCENT = '#4de39a'
+SECONDARY = '#85d4d2'
+GREEN = '#4de39a'
 
 
 def write(name, content):
@@ -24,22 +19,11 @@ def write(name, content):
 
 header = '''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="480" viewBox="0 0 880 240" role="img" aria-label="Apoorv Verma — full-stack and applied AI developer">
 <defs>
-  <linearGradient id="surface" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#101216"/><stop offset=".56" stop-color="#090b0e"/><stop offset="1" stop-color="#050608"/></linearGradient>
-  <radialGradient id="ambient"><stop stop-color="#b6b7c0" stop-opacity=".07"/><stop offset="1" stop-color="#b6b7c0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="surface" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#0d1719"/><stop offset=".56" stop-color="#0a1115"/><stop offset="1" stop-color="#070b10"/></linearGradient>
+  <radialGradient id="ambient"><stop stop-color="#85d4d2" stop-opacity=".16"/><stop offset="1" stop-color="#85d4d2" stop-opacity="0"/></radialGradient>
   <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#7e858e" stroke-width=".55" opacity=".15"/></pattern>
   <clipPath id="frame"><rect x="1" y="1" width="878" height="238" rx="18"/></clipPath>
-  <clipPath id="type1"><rect x="83" y="164" width="0" height="20"><animate attributeName="width" values="0;266;266;0;0" keyTimes="0;.25;.69;.88;1" dur="4s" repeatCount="indefinite"/></rect></clipPath>
-  <clipPath id="type2"><rect x="83" y="164" width="0" height="20"><animate attributeName="width" values="0;187;187;0;0" keyTimes="0;.25;.69;.88;1" dur="4s" repeatCount="indefinite"/></rect></clipPath>
-  <clipPath id="type3"><rect x="83" y="164" width="0" height="20"><animate attributeName="width" values="0;222;222;0;0" keyTimes="0;.25;.69;.88;1" dur="4s" repeatCount="indefinite"/></rect></clipPath>
 </defs>
-<style>
-  .phrase{opacity:0;animation:cycle 12s linear infinite}
-  .p2{animation-delay:-8s}.p3{animation-delay:-4s}
-  .caret{animation:breathe 1.1s steps(2,end) infinite}
-  @keyframes cycle{0%,23%{opacity:1}29%,100%{opacity:0}}
-  @keyframes breathe{50%{opacity:.3}}
-  @media(prefers-reduced-motion:reduce){.phrase,.caret{animation:none}.p1{opacity:1}.p2,.p3{opacity:0}}
-</style>
 <g clip-path="url(#frame)">
   <rect width="880" height="240" fill="url(#surface)"/>
   <rect width="880" height="240" fill="url(#grid)"/>
@@ -52,27 +36,23 @@ header = '''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="480" vi
 </g>
 <rect x="1" y="1" width="878" height="238" rx="18" fill="none" stroke="#474a51" stroke-width="1.5"/>
 <circle cx="24" cy="21" r="4.3" fill="#ff5f57"/><circle cx="42" cy="21" r="4.3" fill="#febc2e"/><circle cx="60" cy="21" r="4.3" fill="#28c840"/>
-<text x="84" y="25" fill="#a9abb1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">apoorv@dev ~ / profile</text>
-<text x="850" y="25" text-anchor="end" fill="#a9abb1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10">BUILD / LEARN / SHIP</text>
+<text x="84" y="25" fill="#bac8c7" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">apoorv@dev ~ / profile</text>
+<circle cx="700" cy="21" r="2.8" fill="#4de39a"/>
+<text x="850" y="25" text-anchor="end" fill="#bac8c7" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10">BUILD / LEARN / SHIP</text>
+<path d="M66 77h36" stroke="#4de39a" stroke-width="2.5" stroke-linecap="round"/>
 <text x="66" y="121" fill="#f7f5f3" font-family="Arial,sans-serif" font-size="43" font-weight="750" letter-spacing="-1.3">Apoorv Verma</text>
-<text x="67" y="151" fill="#c6c8cc" font-family="Arial,sans-serif" font-size="16">Full-Stack &amp; Applied AI Developer</text>
-<text x="67" y="179" fill="#b6b7c0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13">$</text>
-<g class="phrase p1"><text x="83" y="179" textLength="266" lengthAdjust="spacingAndGlyphs" clip-path="url(#type1)" fill="#d3d7dc" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5">building ideas into working products</text><rect class="caret" x="83" y="168" width="5" height="14" rx="1" fill="#e7e7eb"><animate attributeName="x" values="83;351;351;83;83" keyTimes="0;.25;.69;.88;1" dur="4s" repeatCount="indefinite"/></rect></g>
-<g class="phrase p2"><text x="83" y="179" textLength="187" lengthAdjust="spacingAndGlyphs" clip-path="url(#type2)" fill="#d3d7dc" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5">exploring the whole stack</text><rect class="caret" x="83" y="168" width="5" height="14" rx="1" fill="#e7e7eb"><animate attributeName="x" values="83;272;272;83;83" keyTimes="0;.25;.69;.88;1" dur="4s" repeatCount="indefinite"/></rect></g>
-<g class="phrase p3"><text x="83" y="179" textLength="222" lengthAdjust="spacingAndGlyphs" clip-path="url(#type3)" fill="#d3d7dc" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5">turning ideas into useful tools</text><rect class="caret" x="83" y="168" width="5" height="14" rx="1" fill="#e7e7eb"><animate attributeName="x" values="83;307;307;83;83" keyTimes="0;.25;.69;.88;1" dur="4s" repeatCount="indefinite"/></rect></g>
-<g fill="none" stroke="#616b75" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".82">
+<text x="67" y="151" fill="#d0dbd9" font-family="Arial,sans-serif" font-size="16">Full-Stack &amp; Applied AI Developer</text>
+__TERMINAL__
+<g fill="none" stroke="#7b9193" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".82">
   <path d="M629 101v63M629 101h73l20 21h49"/>
   <path d="M653 101v24h42l31 30h51"/>
   <path d="M638 165h62l25-27h50"/>
 </g>
-<g fill="#b6b7c0"><circle cx="629" cy="101" r="2.7"/><circle cx="777" cy="155" r="2.8"/><circle cx="771" cy="122" r="2.3"/></g>
+<g fill="#85d4d2"><circle cx="629" cy="101" r="2.7"/><circle cx="777" cy="155" r="2.8"/><circle cx="771" cy="122" r="2.3"/></g>
 </svg>'''
-write('header.svg', header)
-static_header = re.sub(r'<style>.*?</style>', '', header, flags=re.S)
-static_header = re.sub(r'  <clipPath id="type[123]">.*?</clipPath>\n', '', static_header)
-static_header = re.sub(r'<g class="phrase p[123]">.*?</g>\n?', '', static_header)
-static_header = static_header.replace('<g fill="none" stroke="#616b75"', '<text x="83" y="179" fill="#d3d7dc" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5">building ideas into working products<tspan fill="#e7e7eb"> &#x258C;</tspan></text>\n<g fill="none" stroke="#616b75"')
+static_header = header.replace('__TERMINAL__', '<text x="67" y="179" fill="#4de39a" font-family="monospace" font-size="13">$</text>\n<text x="83" y="179" fill="#d3d7dc" font-family="monospace" font-size="12.5">building ideas into working products<tspan fill="#4de39a"> &#x258C;</tspan></text>')
 write('header-static.svg', static_header)
+write('header-base.svg', header.replace('__TERMINAL__', ''))
 
 
 SLUGS = {
@@ -92,7 +72,8 @@ def brand_path(kind):
 
 def badge(kind, label, width):
     viewbox, path = brand_path(kind)
-    tint = ACCENT
+    tint = (ACCENT if kind in ('react', 'fastapi', 'github', 'leetcode') else
+            SECONDARY if kind in ('vite', 'tailwind', 'postgresql', 'tensorflow') else '#e8eeed')
     icon = (f'<svg x="7" y="6" width="20" height="20" viewBox="{viewbox}" '
             f'fill="{tint}"><path d="{escape(path, quote=True)}"/></svg>')
     content = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width*2}" height="64" '
@@ -174,10 +155,10 @@ trail = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="284" vi
 <g fill="#afb4c0" font-family="monospace" font-size="9"><text x="48" y="124">IDEA</text><text x="310" y="124">BUILD</text><text x="575" y="124">ITERATE</text><text x="782" y="124">SHIP</text></g>
 __RUNNER__
 </svg>'''
-runner = '''<g fill="#49d68a" opacity=".35"><circle r="3"><animateMotion dur="11s" keyPoints="0;0;1" keyTimes="0;.05;1" calcMode="linear" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle><circle r="4"><animateMotion dur="11s" keyPoints="0;0;1" keyTimes="0;.035;1" calcMode="linear" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle><circle r="5"><animateMotion dur="11s" keyPoints="0;0;1" keyTimes="0;.02;1" calcMode="linear" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle></g>
-<g><ellipse rx="9" ry="7" fill="#49d68a"/><circle cx="3" cy="-2.5" r="1.15" fill="#f9f6ff"/><circle cx="3" cy="2.5" r="1.15" fill="#f9f6ff"/><animateMotion dur="11s" rotate="auto" repeatCount="indefinite"><mpath href="#route"/></animateMotion></g>'''
+runner = '''<g fill="#4de39a" opacity=".35"><circle r="3"><animateMotion dur="11s" keyPoints="0;0;1" keyTimes="0;.05;1" calcMode="linear" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle><circle r="4"><animateMotion dur="11s" keyPoints="0;0;1" keyTimes="0;.035;1" calcMode="linear" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle><circle r="5"><animateMotion dur="11s" keyPoints="0;0;1" keyTimes="0;.02;1" calcMode="linear" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle></g>
+<g><ellipse rx="9" ry="7" fill="#4de39a"/><circle cx="3" cy="-2.5" r="1.15" fill="#f9f6ff"/><circle cx="3" cy="2.5" r="1.15" fill="#f9f6ff"/><animateMotion dur="11s" rotate="auto" repeatCount="indefinite"><mpath href="#route"/></animateMotion></g>'''
 write('trail.svg', trail.replace('__RUNNER__', runner))
-write('trail-static.svg', trail.replace('__RUNNER__', '<g fill="#49d68a" opacity=".55"><circle cx="656" cy="69" r="3"/><circle cx="663" cy="75" r="4"/><circle cx="670" cy="82" r="5"/></g><g transform="translate(678 88) rotate(40)"><ellipse rx="9" ry="7" fill="#49d68a"/><circle cx="3" cy="-2.5" r="1.15" fill="#f9f6ff"/><circle cx="3" cy="2.5" r="1.15" fill="#f9f6ff"/></g>'))
+write('trail-static.svg', trail.replace('__RUNNER__', '<g fill="#4de39a" opacity=".55"><circle cx="656" cy="69" r="3"/><circle cx="663" cy="75" r="4"/><circle cx="670" cy="82" r="5"/></g><g transform="translate(678 88) rotate(40)"><ellipse rx="9" ry="7" fill="#4de39a"/><circle cx="3" cy="-2.5" r="1.15" fill="#f9f6ff"/><circle cx="3" cy="2.5" r="1.15" fill="#f9f6ff"/></g>'))
 
 write('footer.svg', f'''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="88" viewBox="0 0 880 44" role="img" aria-label="Apoorv Verma — from idea to working system">
 <path d="M1 3h878" stroke="#393b42"/><path d="M1 3h112" stroke="{ACCENT}" stroke-width="2"/>

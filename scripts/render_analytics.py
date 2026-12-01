@@ -14,7 +14,7 @@ ASSETS = ROOT / 'assets/readme'
 START, END = '<!-- analytics:start -->', '<!-- analytics:end -->'
 USER = 'Apoorv-0747'
 WHITE = '#f4f4f5'
-GREEN = '#49d68a'
+GREEN = '#4de39a'
 
 
 def api(path, token, payload=None):
@@ -65,7 +65,8 @@ def wrap(width, height, content, title):
             f'viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title, quote=True)}">'
             f'<rect width="{width}" height="{height}" rx="16" fill="#080a0e"/>'
             f'<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="15.5" '
-            f'fill="none" stroke="#3b3d43"/>{content}</svg>')
+            f'fill="none" stroke="#3b3d43"/>'
+            f'<path d="M28 1h58" stroke="{GREEN}" stroke-width="2" opacity=".9"/>{content}</svg>')
 
 
 def activity(data, days, compact):
@@ -137,7 +138,7 @@ def language_card(languages, compact):
         remainder = sum(size for _, size in ranked[len(shown):])
         if remainder:
             shown.append(('Other', remainder))
-        colors = ['#f4f4f5', '#c9c9d1', '#aaaab4', '#888892', '#6c6c77', '#50505a']
+        colors = ['#d9f2ea', '#b5dcd9', '#a6bdc4', '#879fa5', '#677e88', '#52626c']
         pos = 26.0
         columns = 2 if compact else 3
         for i, (name, size) in enumerate(shown):
