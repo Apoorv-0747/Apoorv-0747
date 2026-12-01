@@ -9,7 +9,7 @@
 
 I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack applications and exploring applied AI. I enjoy connecting the interface, API, and data behind a useful product. I also practice data structures and algorithms in C++.
 
-<p align="center"><a href="https://github.com/Apoorv-0747"><img src="https://hits.sh/github.com/Apoorv-0747.svg?label=PROFILE%20VIEWS&amp;color=ff906f&amp;labelColor=11151a" alt="Profile page loads since this counter was added; not unique visitors" /></a></p>
+<p align="center"><a href="https://github.com/Apoorv-0747"><img src="https://hits.sh/github.com/Apoorv-0747.svg?label=PROFILE%20VIEWS&amp;color=78b8f4&amp;labelColor=11151a" alt="Profile page loads since this counter was added; not unique visitors" /></a></p>
 
 <p align="center">
   <img src="assets/readme/stack-cpp.svg" height="30" alt="C++" />
@@ -63,9 +63,9 @@ I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack appl
 <p align="center"><img src="assets/readme/snake-label.svg" width="880" alt="Contribution trail — Apoorv-0747" /></p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/output/github-snake-dark.svg?v=coral2" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/output/github-snake.svg?v=coral2" />
-  <img src="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/output/github-snake-dark.svg?v=coral2" width="100%" alt="Animated contribution trail generated from Apoorv Verma's GitHub calendar" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/output/github-snake-dark.svg?v=blue3" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/output/github-snake.svg?v=blue3" />
+  <img src="https://raw.githubusercontent.com/priyanshubuild/Apoorv-0747/output/github-snake-dark.svg?v=blue3" width="100%" alt="Animated contribution trail generated from Apoorv Verma's GitHub calendar" />
 </picture>
 
 ### Connect

@@ -86,7 +86,7 @@ def activity(data, days, compact):
     content = heading(width, 'Contribution activity', 'Past year')
     positions = (28, 220) if compact else (28, 430)
     for x, number, label, color in zip(positions, (total, active),
-                                        ('Contributions', 'Active days'), ('#ff906f', '#faf7f4')):
+                                        ('Contributions', 'Active days'), ('#78b8f4', '#faf7f4')):
         content += (f'<text x="{x}" y="83" fill="{color}" font-family="Arial,sans-serif" '
                     f'font-size="{26 if compact else 34}" font-weight="700">{number:,}</text>'
                     f'<text x="{x}" y="102" fill="#b6b8bd" font-family="Arial,sans-serif" '
@@ -100,7 +100,7 @@ def activity(data, days, compact):
         x = 28 + i * (bar_width + gap)
         bar_height = max(2, value / high * chart_height)
         content += (f'<rect x="{x:.1f}" y="{chart_bottom-bar_height:.1f}" '
-                    f'width="{bar_width:.1f}" height="{bar_height:.1f}" rx="3" fill="#ff906f" '
+                    f'width="{bar_width:.1f}" height="{bar_height:.1f}" rx="3" fill="#78b8f4" '
                     f'opacity="{.5+.5*value/high:.2f}"/>')
         if not compact or i % 2 == 0:
             label = calendar.month_abbr[int(month[5:7])]
@@ -120,11 +120,11 @@ def language_card(languages, compact):
         alt = 'No language data in owned public repositories.'
     else:
         ranked = sorted(languages.items(), key=lambda item: item[1], reverse=True)
-        shown = ranked[:4 if compact else 6]
+        shown = ranked[:4 if compact else 5]
         remainder = sum(size for _, size in ranked[len(shown):])
         if remainder:
             shown.append(('Other', remainder))
-        colors = ['#ff906f', '#e5ad78', '#a8a4b8', '#84aaa7', '#b98283', '#d1c4ae', '#777a84']
+        colors = ['#78b8f4', '#58c5c0', '#a9a5db', '#85b2d3', '#9dacc0', '#7b9f9d', '#777f8e']
         pos = 28.0
         columns = 2 if compact else 3
         for i, (name, size) in enumerate(shown):
