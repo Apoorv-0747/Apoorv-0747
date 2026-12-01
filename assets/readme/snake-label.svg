@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1760" height="72" viewBox="0 0 880 36" role="img" aria-label="Contribution trail">
-<path d="M1 35h878" stroke="#535457"/><circle cx="9" cy="18" r="4" fill="#ff906f"/>
+<path d="M1 35h878" stroke="#393b42"/><circle cx="9" cy="18" r="4" fill="#ff906f"/>
 <text x="24" y="23" fill="#f5f2ef" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">CONTRIBUTION TRAIL</text>
 <text x="868" y="23" text-anchor="end" fill="#b8b9be" font-family="monospace" font-size="11">APOORV-0747 / LIVE</text>
 </svg>

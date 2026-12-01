@@ -25,7 +25,7 @@ jobs:
           github_user_name: Apoorv-0747
           outputs: |
             dist/github-snake.svg?color_snake=#c25d46&color_dots=#f7f6f4,#f4dacf,#eab6a5,#d8836e,#b95f4a
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#ff906f&color_dots=#11151a,#3a2926,#6f453c,#b66c59,#ff906f
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#ff906f&color_dots=#07090c,#3a2926,#6f453c,#b66c59,#ff906f
 
       - name: Publish SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0

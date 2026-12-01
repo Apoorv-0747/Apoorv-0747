@@ -21,17 +21,20 @@ I'm **Apoorv Verma**, a B.Tech Computer Science student building full-stack appl
 
 ### Selected work
 
-**[BharatInvest AI](https://github.com/Apoorv-0747/BharatInvestAI)** · [Live app](https://bharat-invest-ai-three.vercel.app/)
+<p>
+  <a href="https://github.com/Apoorv-0747/BharatInvestAI"><picture>
+    <source media="(max-width: 600px)" srcset="assets/readme/project-bharatinvest-compact.svg" />
+    <img src="assets/readme/project-bharatinvest.svg" width="880" alt="BharatInvest AI — equity research with charts, AI explanations, and PDF reports. View repository." />
+  </picture></a><br />
+  <a href="https://bharat-invest-ai-three.vercel.app/"><img src="assets/readme/link-live.svg" height="28" alt="Open the BharatInvest AI live app" /></a>
+</p>
 
-An Indian equity research dashboard combining charts and comparisons with Gemini-assisted explanations and PDF reports. React presents the interface; Node, PostgreSQL, and a FastAPI service connect market data, portfolios, and machine-learning analysis.
-
-<sub>React · Recharts · Node.js · PostgreSQL · FastAPI · Gemini · LightGBM</sub>
-
-**[MeshRescue](https://github.com/Apoorv-0747/Mesh-Rescue-Disaster)**
-
-A disaster-response **simulation** of resilient messaging, hazard-aware routing, and audio triage. A canvas view models node failures and packet flow; TensorFlow.js and YAMNet classify audio, while A* explores safer paths. Physical LoRa/BLE nodes are a proposed extension.
-
-<sub>React · Canvas · WebSockets · TensorFlow.js · YAMNet · A*</sub>
+<p>
+  <a href="https://github.com/Apoorv-0747/Mesh-Rescue-Disaster"><picture>
+    <source media="(max-width: 600px)" srcset="assets/readme/project-meshrescue-compact.svg" />
+    <img src="assets/readme/project-meshrescue.svg" width="880" alt="MeshRescue — a disaster-response simulation for routing, messaging, and audio triage. View repository." />
+  </picture></a>
+</p>
 
 ### Toolkit
 

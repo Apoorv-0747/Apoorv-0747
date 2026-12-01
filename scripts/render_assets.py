@@ -6,10 +6,11 @@ text remains visible throughout animation and has a static reduced-motion copy.
 from html import escape
 from pathlib import Path
 import re
+import xml.etree.ElementTree as ET
 
 OUT = Path(__file__).resolve().parents[1] / 'assets/readme'
 OUT.mkdir(parents=True, exist_ok=True)
-INK = '#11151a'
+INK = '#07090c'
 PAPER = '#f5f2ef'
 MUTED = '#b8b9be'
 CORAL = '#ff906f'
@@ -21,7 +22,7 @@ def write(name, content):
 
 header = '''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="480" viewBox="0 0 880 240" role="img" aria-label="Apoorv Verma — full-stack and applied AI developer">
 <defs>
-  <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#171b20"/><stop offset="1" stop-color="#101317"/></linearGradient>
+  <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#080a0d"/><stop offset="1" stop-color="#050608"/></linearGradient>
   <linearGradient id="trace"><stop stop-color="#ff906f" stop-opacity="0"/><stop offset=".5" stop-color="#ff906f"/><stop offset="1" stop-color="#ff906f" stop-opacity="0"/></linearGradient>
   <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#8d8e92" opacity=".16"/></pattern>
 </defs>
@@ -31,7 +32,7 @@ header = '''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="480" vi
   @keyframes glow{50%{opacity:.35}}
   @media(prefers-reduced-motion:reduce){.signal,.live{animation:none}.signal{display:none}}
 </style>
-<rect x="1" y="1" width="878" height="238" rx="18" fill="url(#surface)" stroke="#535457" stroke-width="1.5"/>
+<rect x="1" y="1" width="878" height="238" rx="18" fill="url(#surface)" stroke="#393b42" stroke-width="1.5"/>
 <path d="M18 1h844M18 239h844" stroke="#ff906f" opacity=".4"/>
 <rect x="20" y="20" width="840" height="200" rx="10" fill="url(#dots)"/>
 <path d="M42 62h222" stroke="#5b5350"/><circle cx="42" cy="62" r="3" fill="#ff906f"/>
@@ -45,7 +46,7 @@ header = '''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="480" vi
   <path d="M548 118h46l42-43h64"/><path d="M548 118h104l42 42h51"/><path d="M594 118l49 0"/>
   <path d="M700 75l45 0 29 30v42l-29 13"/><path d="M652 118l38 0"/>
 </g>
-<g fill="#171b20" stroke="#c78570" stroke-width="1.4">
+<g fill="#080a0d" stroke="#c78570" stroke-width="1.4">
   <circle cx="548" cy="118" r="10"/><circle cx="700" cy="75" r="8"/><circle cx="745" cy="160" r="8"/><circle cx="774" cy="105" r="6"/>
 </g>
 <g fill="#ff906f"><circle cx="548" cy="118" r="3.5"/><circle cx="700" cy="75" r="2.8"/><circle cx="745" cy="160" r="2.8"/><circle cx="774" cy="105" r="2.5"/></g>
@@ -61,37 +62,29 @@ static_header = re.sub(r'<circle class="signal.*?/>', '', static_header)
 write('header-static.svg', static_header)
 
 
-def mark(kind):
-    paths = {
-        'cpp': '<path d="M17 7a9 9 0 1 0 0 18"/><path d="M20 12v8m-4-4h8m5-4v8m-4-4h8"/>',
-        'python': '<path d="M10 17V8q0-3 3-3h7q3 0 3 3v6h-8q-3 0-3 3"/><path d="M24 15v9q0 3-3 3h-7q-3 0-3-3v-6h8q3 0 3-3"/><circle cx="16" cy="9" r=".8" fill="currentColor"/><circle cx="18" cy="23" r=".8" fill="currentColor"/>',
-        'javascript': '<rect x="6" y="5" width="22" height="22" rx="3"/><path d="M16 11v9q0 3-4 2m9-1q4 3 6-1t-3-4q-5-1-2-5 2-2 5 0"/>',
-        'react': '<ellipse cx="17" cy="16" rx="12" ry="4.5"/><ellipse cx="17" cy="16" rx="12" ry="4.5" transform="rotate(60 17 16)"/><ellipse cx="17" cy="16" rx="12" ry="4.5" transform="rotate(120 17 16)"/><circle cx="17" cy="16" r="2" fill="currentColor"/>',
-        'vite': '<path d="M5 7l12 21L29 7l-8 2-4 10-4-10z"/><path d="M17 6l-3 13 5-2-2 8 6-14-5 2 1-7z"/>',
-        'tailwind': '<path d="M6 12q5-8 12-3 4 4 9 0-5 8-12 3-4-4-9 0zm0 9q5-8 12-3 4 4 9 0-5 8-12 3-4-4-9 0z"/>',
-        'node': '<path d="M17 3 29 10v13l-12 7L5 23V10z"/><path d="M12 22V11l10 11V11"/>',
-        'express': '<path d="M7 10h13m-13 6h10m-10 6h13M21 10l6 12m0-12-6 12"/>',
-        'fastapi': '<circle cx="17" cy="16" r="12"/><path d="m19 6-9 12h7l-2 8 9-13h-7z"/>',
-        'postgresql': '<ellipse cx="17" cy="8" rx="10" ry="4"/><path d="M7 8v16q10 7 20 0V8M7 16q10 7 20 0"/>',
-        'tensorflow': '<path d="M4 11 17 4l13 7-5 3-5-3v16l-5 3V11l-6 3z"/>',
-        'scikit': '<circle cx="17" cy="16" r="4"/><circle cx="7" cy="8" r="2"/><circle cx="26" cy="9" r="2"/><circle cx="8" cy="25" r="2"/><circle cx="27" cy="24" r="2"/><path d="m10 10 4 4m6-1 4-3m-4 10 5 3m-12-3-4 4"/>',
-        'github': '<path d="M17 3C9 3 4 9 4 16c0 6 4 11 9 13v-5q-4 1-5-3m5 5v-4q-5-1-5-6 0-2 1-4-1-2 0-5 3 0 5 2 3-1 6 0 2-2 5-2 1 3 0 5 1 2 1 4 0 5-5 6v7c5-2 9-7 9-13 0-7-5-13-13-13z"/>',
-        'linkedin': '<rect x="5" y="5" width="24" height="24" rx="4"/><circle cx="11" cy="11" r="1.4" fill="currentColor"/><path d="M11 15v9m6 0v-9m0 4q0-5 4-5t4 5v5"/>',
-        'email': '<rect x="4" y="7" width="26" height="19" rx="3"/><path d="m5 9 12 9L29 9"/>',
-        'leetcode': '<path d="m21 5-12 12 7 7h11M18 11l7 7M14 17h15"/>',
-        'codechef': '<path d="M8 17q-3-2-2-5 1-3 5-3 1-5 6-5t6 5q4 0 5 3 1 3-2 5v7H8zM8 18h18m-15 8h12"/>',
-    }
-    return paths[kind]
+SLUGS = {
+    'cpp': 'cplusplus', 'node': 'nodedotjs', 'tailwind': 'tailwindcss',
+    'scikit': 'scikitlearn', 'email': 'gmail',
+}
+
+
+def brand_path(kind):
+    source = OUT / 'icons' / (SLUGS.get(kind, kind) + '.svg')
+    root = ET.parse(source).getroot()
+    path = root.find('{http://www.w3.org/2000/svg}path')
+    if path is None:
+        raise ValueError(f'No logo path in {source}')
+    return root.attrib['viewBox'], path.attrib['d']
 
 
 def badge(kind, label, width):
-    icon = mark(kind)
+    viewbox, path = brand_path(kind)
+    icon = (f'<svg x="7" y="6" width="20" height="20" viewBox="{viewbox}" '
+            f'fill="{CORAL}"><path d="{escape(path, quote=True)}"/></svg>')
     content = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width*2}" height="64" '
                f'viewBox="0 0 {width} 32" role="img" aria-label="{escape(label, quote=True)}">'
-               f'<rect x=".5" y=".5" width="{width-1}" height="31" rx="7" fill="{INK}" stroke="#55575c"/>'
-               f'<g transform="translate(6 4) scale(.73)" fill="none" stroke="{CORAL}" '
-               f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{icon}</g>'
-               f'<text x="40" y="21" fill="{PAPER}" font-family="Arial,sans-serif" '
+               f'<rect x=".5" y=".5" width="{width-1}" height="31" rx="7" fill="{INK}" stroke="#3b3d43"/>'
+               f'{icon}<text x="40" y="21" fill="{PAPER}" font-family="Arial,sans-serif" '
                f'font-size="12" font-weight="600">{escape(label)}</text></svg>')
     write(('link-' if kind in ('github','linkedin','email','leetcode','codechef') else 'stack-') + kind + '.svg', content)
 
@@ -108,14 +101,55 @@ for kind, label, width in [
     badge(kind, label, width)
 
 
+def project(name, number, title, description, stack):
+    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="192" viewBox="0 0 880 96" role="img" aria-label="{escape(title, quote=True)} — {escape(description, quote=True)}">
+<rect x=".5" y=".5" width="879" height="95" rx="12" fill="{INK}" stroke="#3b3d43"/>
+<path d="M14 1h90" stroke="{CORAL}" stroke-width="2"/>
+<text x="24" y="31" fill="{CORAL}" font-family="monospace" font-size="11" letter-spacing="1.3">{number} / PROJECT</text>
+<text x="24" y="56" fill="{PAPER}" font-family="Arial,sans-serif" font-size="19" font-weight="700">{escape(title)}</text>
+<text x="24" y="76" fill="{MUTED}" font-family="Arial,sans-serif" font-size="12.5">{escape(description)}</text>
+<text x="854" y="29" text-anchor="end" fill="#d6b6a8" font-family="monospace" font-size="11">{escape(stack)}</text>
+<path d="M828 58h24m-10-10 10 10-10 10" fill="none" stroke="{CORAL}" stroke-width="1.6"/>
+</svg>''')
+
+
+project('project-bharatinvest.svg', '01', 'BharatInvest AI',
+        'Equity research with charts, AI explanations, and PDF reports.',
+        'React / FastAPI / PostgreSQL')
+project('project-meshrescue.svg', '02', 'MeshRescue',
+        'Disaster-response simulation for routing, messaging, and audio triage.',
+        'React / TensorFlow.js / WebSockets')
+
+
+def project_compact(name, number, title, caption):
+    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="164" viewBox="0 0 440 82" role="img" aria-label="{escape(title, quote=True)} — {escape(caption, quote=True)}">
+<rect x=".5" y=".5" width="439" height="81" rx="10" fill="{INK}" stroke="#3b3d43"/>
+<path d="M12 1h66" stroke="{CORAL}" stroke-width="2"/>
+<text x="18" y="20" fill="{CORAL}" font-family="monospace" font-size="10">{number} / PROJECT</text>
+<text x="18" y="45" fill="{PAPER}" font-family="Arial,sans-serif" font-size="19" font-weight="700">{escape(title)}</text>
+<text x="18" y="66" fill="{MUTED}" font-family="Arial,sans-serif" font-size="12">{escape(caption)}</text>
+<path d="M404 39h18m-8-8 8 8-8 8" fill="none" stroke="{CORAL}" stroke-width="1.6"/>
+</svg>''')
+
+
+project_compact('project-bharatinvest-compact.svg', '01', 'BharatInvest AI', 'Market research / AI insights / PDFs')
+project_compact('project-meshrescue-compact.svg', '02', 'MeshRescue', 'Routing / messaging / audio triage')
+
+write('link-live.svg', f'''<svg xmlns="http://www.w3.org/2000/svg" width="180" height="56" viewBox="0 0 90 28" role="img" aria-label="Open live app">
+<rect x=".5" y=".5" width="89" height="27" rx="6" fill="{INK}" stroke="#3b3d43"/>
+<text x="12" y="18" fill="{CORAL}" font-family="Arial,sans-serif" font-size="11" font-weight="600">Live app</text>
+<path d="M70 16l8-8m-7 0h7v7" fill="none" stroke="{CORAL}" stroke-width="1.4"/>
+</svg>''')
+
+
 write('snake-label.svg', f'''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="72" viewBox="0 0 880 36" role="img" aria-label="Contribution trail">
-<path d="M1 35h878" stroke="#535457"/><circle cx="9" cy="18" r="4" fill="{CORAL}"/>
+<path d="M1 35h878" stroke="#393b42"/><circle cx="9" cy="18" r="4" fill="{CORAL}"/>
 <text x="24" y="23" fill="{PAPER}" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">CONTRIBUTION TRAIL</text>
 <text x="868" y="23" text-anchor="end" fill="{MUTED}" font-family="monospace" font-size="11">APOORV-0747 / LIVE</text>
 </svg>''')
 
 write('footer.svg', f'''<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="88" viewBox="0 0 880 44" role="img" aria-label="Apoorv Verma — from idea to working system">
-<path d="M1 3h878" stroke="#535457"/><path d="M1 3h112" stroke="{CORAL}" stroke-width="2"/>
+<path d="M1 3h878" stroke="#393b42"/><path d="M1 3h112" stroke="{CORAL}" stroke-width="2"/>
 <text x="2" y="30" fill="{MUTED}" font-family="Arial,sans-serif" font-size="12">From idea to working system.</text>
 <text x="878" y="30" text-anchor="end" fill="{CORAL}" font-family="monospace" font-size="11">Apoorv Verma / 0747</text>
 </svg>''')

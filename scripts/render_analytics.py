@@ -81,9 +81,9 @@ def collect(token):
 def wrap(width, height, content, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title, quote=True)}">'
-            f'<rect width="{width}" height="{height}" rx="16" fill="#111317"/>'
+            f'<rect width="{width}" height="{height}" rx="16" fill="#07090c"/>'
             f'<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="15.5" '
-            f'fill="none" stroke="#44454b"/>{content}</svg>')
+            f'fill="none" stroke="#3b3d43"/>{content}</svg>')
 
 
 def heading(width, name, period):
