@@ -1,5 +1,6 @@
 """Generate compact contribution and language cards for Apoorv's profile."""
 import calendar
+import datetime as dt
 import hashlib
 import html
 import json
@@ -13,8 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets/readme'
 START, END = '<!-- analytics:start -->', '<!-- analytics:end -->'
 USER = 'Apoorv-0747'
-WHITE = '#f4f4f5'
-GREEN = '#4de39a'
 
 
 def api(path, token, payload=None):
@@ -63,14 +62,20 @@ def collect(token):
 def wrap(width, height, content, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title, quote=True)}">'
-            f'<rect width="{width}" height="{height}" rx="16" fill="#080a0e"/>'
+            f'<rect width="{width}" height="{height}" rx="16" fill="#07090c"/>'
             f'<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="15.5" '
-            f'fill="none" stroke="#3b3d43"/>'
-            f'<path d="M28 1h58" stroke="{GREEN}" stroke-width="2" opacity=".9"/>{content}</svg>')
+            f'fill="none" stroke="#3b3d43"/>{content}</svg>')
+
+
+def heading(width, name, period):
+    return (f'<text x="28" y="39" fill="#faf7f4" font-family="Arial,sans-serif" '
+            f'font-size="18" font-weight="700">{name}</text>'
+            f'<text x="{width-28}" y="39" text-anchor="end" fill="#aeb0b5" '
+            f'font-family="Arial,sans-serif" font-size="12">{period}</text>')
 
 
 def activity(data, days, compact):
-    width, height = (440, 236) if compact else (880, 224)
+    width, height = (440, 190) if compact else (880, 210)
     total = data['totalContributions']
     active = sum(day['contributionCount'] > 0 for day in days)
     monthly = {}
@@ -78,79 +83,59 @@ def activity(data, days, compact):
         month = day['date'][:7]
         monthly[month] = monthly.get(month, 0) + day['contributionCount']
     months = list(monthly.items())[-12:]
-    chart_left, chart_right = (26, 414) if compact else (324, 850)
-    chart_top, chart_bottom = (133, 198) if compact else (50, 187)
+    content = heading(width, 'Contribution activity', 'Past year')
+    positions = (28, 220) if compact else (28, 430)
+    for x, number, label, color in zip(positions, (total, active),
+                                        ('Contributions', 'Active days'), ('#ff906f', '#faf7f4')):
+        content += (f'<text x="{x}" y="83" fill="{color}" font-family="Arial,sans-serif" '
+                    f'font-size="{26 if compact else 34}" font-weight="700">{number:,}</text>'
+                    f'<text x="{x}" y="102" fill="#b6b8bd" font-family="Arial,sans-serif" '
+                    f'font-size="11">{label}</text>')
+    chart_width, chart_height = width - 56, 44 if compact else 56
+    chart_bottom = 164 if compact else 182
+    gap = 5 if compact else 10
+    bar_width = (chart_width - gap * (len(months)-1)) / max(1, len(months))
     high = max((value for _, value in months), default=1) or 1
-    points = [(chart_left + i * (chart_right-chart_left)/max(1, len(months)-1),
-               chart_bottom - value/high*(chart_bottom-chart_top-10))
-              for i, (_, value) in enumerate(months)]
-    peak = max(range(len(months)), key=lambda i: months[i][1]) if months else 0
-    content = (f'<defs><linearGradient id="activity-fill" x1="0" y1="0" x2="0" y2="1">'
-               f'<stop stop-color="{GREEN}" stop-opacity=".25"/>'
-               f'<stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></linearGradient></defs>')
-    if compact:
-        content += (f'<text x="26" y="37" fill="{WHITE}" font-family="Arial,sans-serif" font-size="19" font-weight="700">Contribution activity</text>'
-                    '<text x="414" y="37" text-anchor="end" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="11">Past year</text>')
-        for x, number, label, tint in [(26, total, 'Contributions', WHITE), (219, active, 'Active days', WHITE)]:
-            content += (f'<text x="{x}" y="91" fill="{tint}" font-family="Arial,sans-serif" font-size="28" font-weight="700">{number:,}</text>'
-                        f'<text x="{x}" y="108" fill="#b7b9c1" font-family="Arial,sans-serif" font-size="11">{label}</text>')
-    else:
-        content += (f'<text x="28" y="43" fill="{WHITE}" font-family="Arial,sans-serif" font-size="22" font-weight="700">Contribution activity</text>'
-                    '<text x="28" y="65" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="12">Past year</text>'
-                    f'<text x="28" y="126" fill="{WHITE}" font-family="Arial,sans-serif" font-size="38" font-weight="700">{total:,}</text>'
-                    '<text x="28" y="145" fill="#b7b9c1" font-family="Arial,sans-serif" font-size="11">Contributions</text>'
-                    f'<text x="169" y="126" fill="{WHITE}" font-family="Arial,sans-serif" font-size="38" font-weight="700">{active}</text>'
-                    '<text x="169" y="145" fill="#b7b9c1" font-family="Arial,sans-serif" font-size="11">Active days</text>'
-                    '<path d="M298 25v172" stroke="#30343d" stroke-width="1"/>')
-    for fraction in (0, .5, 1):
-        y = chart_top + fraction * (chart_bottom-chart_top)
-        content += f'<path d="M{chart_left} {y:.1f}H{chart_right}" stroke="#333843" stroke-dasharray="3 6" opacity=".7"/>'
-    if points:
-        path = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in points)
-        area = path + f' L{chart_right},{chart_bottom} L{chart_left},{chart_bottom} Z'
-        content += (f'<path d="{area}" fill="url(#activity-fill)"/>'
-                    f'<path d="{path}" fill="none" stroke="{GREEN}" stroke-width="3" '
-                    'stroke-linecap="round" stroke-linejoin="round"/>')
-        for i, (x,y) in enumerate(points):
-            if not compact or i in (0, peak, len(points)-1):
-                color = GREEN
-                content += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{4 if i == peak else 2.6}" fill="{color}"/>'
-        for i in (0, len(months)//2, len(months)-1):
-            x = points[i][0]
-            anchor = 'start' if i == 0 else ('end' if i == len(months)-1 else 'middle')
-            label = calendar.month_abbr[int(months[i][0][5:7])] + ' ’' + months[i][0][2:4]
-            content += f'<text x="{x:.1f}" y="{chart_bottom+20}" text-anchor="{anchor}" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="10">{label}</text>'
-    alt = f'Apoorv Verma: {total:,} contributions and {active} active days in the past year; monthly line chart.'
+    for i, (month, value) in enumerate(months):
+        x = 28 + i * (bar_width + gap)
+        bar_height = max(2, value / high * chart_height)
+        content += (f'<rect x="{x:.1f}" y="{chart_bottom-bar_height:.1f}" '
+                    f'width="{bar_width:.1f}" height="{bar_height:.1f}" rx="3" fill="#ff906f" '
+                    f'opacity="{.5+.5*value/high:.2f}"/>')
+        if not compact or i % 2 == 0:
+            label = calendar.month_abbr[int(month[5:7])]
+            content += (f'<text x="{x+bar_width/2:.1f}" y="{chart_bottom+16}" '
+                        f'text-anchor="middle" fill="#aeb0b5" font-family="Arial,sans-serif" '
+                        f'font-size="10">{label}</text>')
+    alt = f'{total:,} contributions and {active} active days in the past year. Monthly activity chart.'
     return wrap(width, height, content, alt), alt
 
 
 def language_card(languages, compact):
-    width, height = (440, 184) if compact else (880, 156)
+    width, height = (440, 190) if compact else (880, 165)
     total = sum(languages.values())
-    content = (f'<text x="26" y="37" fill="#f5f4f7" font-family="Arial,sans-serif" font-size="17" font-weight="700">Repository languages</text>'
-               f'<text x="{width-26}" y="37" text-anchor="end" fill="#aeb0b8" font-family="Arial,sans-serif" font-size="11">Public code</text>')
+    content = heading(width, 'Repository languages', 'Public repositories')
     if not total:
         content += '<text x="28" y="105" fill="#b6b8bd" font-family="Arial,sans-serif">No language data available.</text>'
         alt = 'No language data in owned public repositories.'
     else:
         ranked = sorted(languages.items(), key=lambda item: item[1], reverse=True)
-        shown = ranked[:4 if compact else 5]
+        shown = ranked[:4 if compact else 6]
         remainder = sum(size for _, size in ranked[len(shown):])
         if remainder:
             shown.append(('Other', remainder))
-        colors = ['#d9f2ea', '#b5dcd9', '#a6bdc4', '#879fa5', '#677e88', '#52626c']
-        pos = 26.0
+        colors = ['#ff906f', '#e5ad78', '#a8a4b8', '#84aaa7', '#b98283', '#d1c4ae', '#777a84']
+        pos = 28.0
         columns = 2 if compact else 3
         for i, (name, size) in enumerate(shown):
-            length = (width - 52) * size / total
-            content += f'<rect x="{pos:.2f}" y="61" width="{length:.2f}" height="12" fill="{colors[i]}"/>'
+            length = (width - 56) * size / total
+            content += f'<rect x="{pos:.2f}" y="66" width="{length:.2f}" height="18" fill="{colors[i]}"/>'
             pos += length
-            x = 26 + (i % columns) * (width - 52) / columns
-            y = 104 + (i // columns) * (27 if compact else 30)
-            content += (f'<circle cx="{x+4}" cy="{y-4}" r="4" fill="{colors[i]}"/>'
-                        f'<text x="{x+16}" y="{y}" fill="#e8e8ea" font-family="Arial,sans-serif" font-size="12">{html.escape(name)}</text>'
-                        f'<text x="{x+(width-52)/columns-16:.1f}" y="{y}" text-anchor="end" fill="#f5f4f7" '
-                        f'font-family="Arial,sans-serif" font-size="12" font-weight="700">{size/total:.1%}</text>')
+            x = 28 + (i % columns) * (width - 56) / columns
+            y = 117 + (i // columns) * (29 if compact else 32)
+            content += (f'<rect x="{x}" y="{y-10}" width="9" height="9" rx="2" fill="{colors[i]}"/>'
+                        f'<text x="{x+16}" y="{y}" fill="#e8e8ea" font-family="Arial,sans-serif" '
+                        f'font-size="12">{html.escape(name)} {size/total:.1%}</text>')
         alt = 'GitHub-reported language bytes: ' + ', '.join(f'{name} {size/total:.1%}' for name, size in shown)
     return wrap(width, height, content, alt), alt
 
@@ -173,7 +158,7 @@ def main():
         cards[name] = (f'{name}-{digest}.svg', content, alt)
     a, ac, l, lc = (cards[name] for name in ('activity', 'activity-compact', 'languages', 'languages-compact'))
     body = f'''{START}
-### GitHub Analytics
+### GitHub analytics
 
 <p align="center"><a href="https://github.com/{USER}"><picture>
   <source media="(max-width: 600px)" srcset="assets/readme/{ac[0]}" />
