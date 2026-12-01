@@ -72,6 +72,16 @@ SLUGS = {
     'scikit': 'scikitlearn', 'email': 'gmail',
 }
 
+# Bright, recognizable brand tones remain legible on the dark badge surface.
+BRAND_COLORS = {
+    'cpp': '#5C9CDD', 'python': '#FFD343', 'javascript': '#F7DF1E',
+    'react': '#61DAFB', 'vite': '#A88BFF', 'tailwind': '#38BDF8',
+    'node': '#8CCF58', 'express': '#ECEFF1', 'fastapi': '#35C2AE',
+    'postgresql': '#6493C8', 'tensorflow': '#FF8A32',
+    'scikit': '#F7A64A', 'github': '#F5F5F5', 'linkedin': '#62ACED',
+    'email': '#EA665C', 'leetcode': '#F7B342', 'codechef': '#D9A177',
+}
+
 
 def brand_path(kind):
     source = OUT / 'icons' / (SLUGS.get(kind, kind) + '.svg')
@@ -84,11 +94,32 @@ def brand_path(kind):
 
 def badge(kind, label, width):
     viewbox, path = brand_path(kind)
-    icon = (f'<svg x="7" y="6" width="20" height="20" viewBox="{viewbox}" '
-            f'fill="{CORAL}"><path d="{escape(path, quote=True)}"/></svg>')
+    color = BRAND_COLORS[kind]
+    if kind == 'vite':
+        icon = (f'<svg x="7" y="6" width="20" height="20" viewBox="{viewbox}">'
+                '<defs><linearGradient id="vite-color" x2="1" y2="1"><stop stop-color="#9B85FF"/>'
+                '<stop offset="1" stop-color="#FFD66D"/></linearGradient></defs>'
+                f'<path fill="url(#vite-color)" d="{escape(path, quote=True)}"/></svg>')
+    elif kind == 'python':
+        icon = (f'<svg x="7" y="6" width="20" height="20" viewBox="{viewbox}">'
+                '<defs><linearGradient id="python-color" x2="0" y2="1">'
+                '<stop stop-color="#69B0DF"/><stop offset=".49" stop-color="#69B0DF"/>'
+                '<stop offset=".51" stop-color="#FFD343"/><stop offset="1" stop-color="#FFD343"/>'
+                '</linearGradient></defs>'
+                f'<path fill="url(#python-color)" d="{escape(path, quote=True)}"/></svg>')
+    elif kind == 'email':
+        icon = ('''<svg x="7" y="6" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18V6" stroke="#4285F4"/><path d="M3 6l9 7 9-7" stroke="#EA4335"/>
+                  <path d="M21 6v12" stroke="#34A853"/><path d="M21 6v5" stroke="#FBBC04"/>
+                  </svg>''')
+    else:
+        icon = (f'<svg x="7" y="6" width="20" height="20" viewBox="{viewbox}" '
+                f'fill="{color}"><path d="{escape(path, quote=True)}"/></svg>')
     content = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width*2}" height="64" '
                f'viewBox="0 0 {width} 32" role="img" aria-label="{escape(label, quote=True)}">'
                f'<rect x=".5" y=".5" width="{width-1}" height="31" rx="7" fill="{INK}" stroke="#3b3d43"/>'
+               f'<rect x="4.5" y="4.5" width="25" height="23" rx="5" fill="{color}" fill-opacity=".11"/>'
                f'{icon}<text x="40" y="21" fill="{PAPER}" font-family="Arial,sans-serif" '
                f'font-size="12" font-weight="600">{escape(label)}</text></svg>')
     write(('link-' if kind in ('github','linkedin','email','leetcode','codechef') else 'stack-') + kind + '.svg', content)
